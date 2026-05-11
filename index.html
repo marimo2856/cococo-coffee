@@ -1,0 +1,1158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>COCOCO珈琲 — Wireframe Exploration</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@400;500;700&family=Klee+One:wght@400;600&family=Zen+Kurenaido&family=Shippori+Mincho:wght@400;500;600&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a1715;
+    --paper:#f6f1ea;
+    --paper-2:#efe7db;
+    --line:#1a1715;
+    --red:#c8362b;
+    --red-soft:#e26b5e;
+    --mute:#8a847d;
+    --hand:"Klee One","Kaisei Decol",sans-serif;
+    --hand-alt:"Zen Kurenaido","Klee One",sans-serif;
+    --mincho:"Shippori Mincho","Hiragino Mincho ProN",serif;
+    --eng:"Caveat",cursive;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:var(--hand);}
+  body{
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(0,0,0,0.025) 0 1px, transparent 1px),
+      radial-gradient(circle at 70% 60%, rgba(0,0,0,0.02) 0 1px, transparent 1px);
+    background-size: 14px 14px, 22px 22px;
+  }
+  /* ----- header / tabs ----- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:var(--paper);
+    border-bottom:1.5px dashed var(--ink);
+    padding:14px 22px 12px;
+    display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+    flex-wrap:wrap;
+  }
+  .topbar h1{
+    font-family:var(--eng);
+    font-weight:700;
+    font-size:30px;line-height:1;
+    margin:0;
+    letter-spacing:.5px;
+  }
+  .topbar h1 small{
+    display:block;font-family:var(--hand);font-size:12px;color:var(--mute);margin-top:4px;letter-spacing:1px;font-weight:400;
+  }
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;}
+  .tab{
+    border:1.5px solid var(--ink);
+    background:var(--paper);
+    padding:8px 14px 7px;
+    font-family:var(--hand);
+    font-size:13px;
+    cursor:pointer;
+    border-radius:22px 24px 22px 26px/26px 22px 26px 22px;
+    transform:rotate(-.4deg);
+    transition:.15s;
+  }
+  .tab:hover{background:var(--paper-2)}
+  .tab.active{background:var(--ink);color:var(--paper)}
+  .tab .n{font-family:var(--eng);font-size:18px;font-weight:700;margin-right:6px;line-height:1}
+  .legend{
+    padding:14px 22px;border-bottom:1px dashed rgba(0,0,0,.25);
+    display:flex;gap:24px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--mute);
+  }
+  .swatch{display:inline-flex;align-items:center;gap:8px}
+  .swatch i{width:14px;height:14px;border:1.2px solid var(--ink);display:inline-block}
+  .swatch i.red{background:var(--red)}
+  .swatch i.paper{background:var(--paper-2)}
+  .swatch i.ink{background:var(--ink)}
+
+  /* ----- frame ----- */
+  .stage{padding:28px 22px 60px;}
+  .frame{
+    display:none;
+    max-width:1180px;margin:0 auto;
+  }
+  .frame.active{display:block}
+  .frame-head{
+    display:flex;justify-content:space-between;align-items:flex-end;gap:30px;
+    margin-bottom:14px;flex-wrap:wrap;
+  }
+  .frame-head h2{
+    font-family:var(--mincho);
+    font-weight:500;
+    font-size:22px;margin:0 0 4px;
+  }
+  .frame-head .sub{font-size:13px;color:var(--mute);max-width:560px;line-height:1.65}
+  .frame-head .tag{
+    font-family:var(--eng);font-size:24px;color:var(--red);
+    transform:rotate(-3deg);transform-origin:left bottom;
+  }
+
+  /* ----- the actual wireframe "browser" ----- */
+  .browser{
+    border:1.8px solid var(--ink);
+    background:#fffbf5;
+    border-radius:10px 12px 10px 14px/14px 10px 14px 10px;
+    box-shadow: 6px 6px 0 rgba(26,23,21,.08), 14px 14px 30px rgba(0,0,0,.06);
+    overflow:hidden;
+  }
+  .browser .chrome{
+    border-bottom:1.5px dashed var(--ink);
+    padding:8px 12px;
+    display:flex;align-items:center;gap:8px;
+    font-family:var(--eng);font-size:14px;color:var(--mute);
+    background:var(--paper-2);
+  }
+  .browser .chrome .dots{display:flex;gap:6px}
+  .browser .chrome .dots i{width:10px;height:10px;border:1.2px solid var(--ink);border-radius:50%;display:inline-block}
+  .browser .url{
+    flex:1;border:1.2px solid var(--ink);background:#fffbf5;
+    padding:3px 10px;border-radius:18px;font-family:var(--eng);font-size:14px;color:var(--ink);
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .browser .url span:last-child{color:var(--mute);font-size:12px}
+
+  .canvas{padding:0;}
+  /* ----- low-fi primitives ----- */
+  .ph{
+    background:
+      repeating-linear-gradient(135deg, rgba(26,23,21,.06) 0 6px, transparent 6px 12px);
+    border:1.4px solid var(--ink);
+    position:relative;
+    font-family:var(--eng);
+    font-size:18px;color:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;line-height:1.2;
+    padding:8px;
+  }
+  .ph.red{
+    background:
+      repeating-linear-gradient(135deg, rgba(200,54,43,.18) 0 6px, transparent 6px 12px),
+      var(--paper);
+    color:var(--red);
+  }
+  .ph.solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .ph.solid-red{background:var(--red);color:var(--paper);border-color:var(--red)}
+  .ph small{display:block;font-family:var(--hand);font-size:11px;color:var(--mute);margin-top:4px;letter-spacing:.5px}
+  .ph.img{padding:0;background:none;overflow:hidden}
+  .ph.img img{width:100%;height:100%;object-fit:cover;display:block}
+  .ph.img .cap{position:absolute;left:8px;bottom:8px;background:rgba(26,23,21,.78);color:var(--paper);font-family:var(--hand);font-size:10px;letter-spacing:1px;padding:2px 8px;border-radius:2px}
+  .ph .corner{position:absolute;top:6px;left:8px;font-family:var(--hand);font-size:11px;color:var(--mute);letter-spacing:.5px}
+  .ph .corner.tr{left:auto;right:8px}
+
+  .label{font-family:var(--hand);font-size:11px;letter-spacing:1.5px;color:var(--mute);text-transform:uppercase}
+  .lh{ /* hand line of text */
+    height:8px;background:var(--ink);border-radius:8px;opacity:.85;
+  }
+  .lh.short{width:55%}
+  .lh.mid{width:78%}
+  .lh.long{width:96%}
+  .lh.thin{height:5px;opacity:.6}
+  .lh.red{background:var(--red)}
+  .text-stack{display:flex;flex-direction:column;gap:7px}
+  .blk{font-family:var(--hand);}
+  .h-jp{font-family:var(--mincho);font-weight:500;}
+  .h-en{font-family:var(--eng);color:var(--red);font-weight:700}
+
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;
+    border:1.4px solid var(--ink);border-radius:30px;padding:4px 12px;font-size:12px;
+    background:var(--paper);
+  }
+  .pill.red{background:var(--red);color:var(--paper);border-color:var(--red)}
+  .pill.ink{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .stamp{
+    display:inline-block;border:1.5px solid var(--red);color:var(--red);
+    padding:3px 8px;font-family:var(--eng);font-size:18px;transform:rotate(-4deg);
+    border-radius:6px;letter-spacing:1px;font-weight:700;
+  }
+  .arrow{font-family:var(--eng);color:var(--red);font-size:22px}
+
+  /* ----- LOGO sketches ----- */
+  .logo{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:78px;height:78px;border:1.6px solid var(--ink);border-radius:50%;
+    font-family:var(--eng);font-weight:700;font-size:22px;
+    background:var(--paper);color:var(--ink);
+    line-height:1;text-align:center;
+    flex-direction:column;gap:2px;
+    flex-shrink:0;
+  }
+  .logo .l1{font-size:18px;letter-spacing:1px}
+  .logo .l2{font-family:var(--hand);font-size:9px;color:var(--mute);letter-spacing:2px}
+  .logo.solid{background:var(--red);color:var(--paper);border-color:var(--red)}
+  .logo.square{border-radius:4px}
+  .logo.big{width:120px;height:120px;font-size:30px}
+  .logo.big .l1{font-size:26px}
+  .logo.big .l2{font-size:10px}
+
+  /* ----- owner section ----- */
+  .f1 .owner{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;align-items:center;background:var(--red);color:var(--paper);padding:60px 40px;margin:0 -40px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+  .f1 .owner .ph{aspect-ratio:1/1;border-color:var(--paper)}
+  .f1 .owner .copy h3{font-family:var(--mincho);font-size:30px;margin:0 0 8px;line-height:1.4;font-weight:500;color:var(--paper)}
+  .f1 .owner .copy .role{font-family:var(--eng);font-size:18px;color:var(--paper);opacity:.85;margin-bottom:20px;display:block;letter-spacing:1px}
+  .f1 .owner .copy p{font-size:13px;line-height:2;margin:0 0 12px;color:var(--paper);opacity:.95}
+  .f1 .owner .copy .sig{font-family:var(--eng);font-size:28px;color:var(--paper);font-weight:700;margin-top:16px;letter-spacing:1px;transform:rotate(-3deg);display:inline-block;border-bottom:1.5px solid var(--paper);padding:0 8px 2px}
+  .f1 .owner .copy .meta{display:flex;gap:20px;flex-wrap:wrap;margin-top:24px;font-size:11px;letter-spacing:1px;opacity:.85}
+  .f1 .owner .copy .meta span:before{content:"●";margin-right:6px;font-size:7px;vertical-align:middle}
+  /* ----- nav bar inside mock ----- */
+  .mnav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 22px;border-bottom:1px dashed rgba(26,23,21,.35);
+    background:var(--paper);
+  }
+  .mnav .links{display:flex;gap:18px;font-size:13px}
+  .mnav .links span{position:relative}
+  .mnav .links span:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1.2px;background:var(--ink);opacity:.4}
+  .mnav .cta{font-family:var(--eng);color:var(--red);font-weight:700}
+
+  /* ============= FRAME 1: Editorial / Magazine ============= */
+  .f1 .hero{
+    display:grid;grid-template-columns: 1.1fr 1fr; gap:0;
+    border-bottom:1px dashed rgba(26,23,21,.35);
+    background:var(--red);color:var(--paper);
+  }
+  .f1 .hero-l{padding:48px 40px;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+  .f1 .hero-l .kicker{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--paper);letter-spacing:2px;opacity:.85}
+  .f1 .hero-l .kicker:before{content:"";display:inline-block;width:36px;height:1.4px;background:var(--paper)}
+  .f1 .hero-l h1{
+    font-family:var(--mincho);font-weight:500;font-size:56px;line-height:1.15;margin:0;
+    letter-spacing:.5px;color:var(--paper);
+  }
+  .f1 .hero-l h1 em{font-family:var(--eng);color:var(--paper);font-style:normal;font-weight:700;font-size:62px;display:inline-block;transform:rotate(-2deg) translateY(4px);text-shadow:2px 2px 0 rgba(0,0,0,.15)}
+  .f1 .hero-l .lede{font-size:14px;line-height:1.9;max-width:420px;color:var(--paper);opacity:.95}
+  .f1 .hero-l .pill{background:var(--paper);color:var(--red);border-color:var(--paper)}
+  .f1 .hero-l .pill.red{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .f1 .hero-r{border-left:1px dashed rgba(26,23,21,.35);position:relative;min-height:480px}
+  .f1 .hero-r .ph{position:absolute;inset:24px}
+  .f1 .hero-stamp{position:absolute;top:32px;right:38px;}
+
+  .f1 .strip{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border-bottom:1px dashed rgba(26,23,21,.35);
+    background:var(--paper-2);
+  }
+  .f1 .strip > div{padding:0;border-right:1px dashed rgba(26,23,21,.35);display:flex;flex-direction:column;gap:0}
+  .f1 .strip > div:last-child{border-right:0}
+  .f1 .strip .ph{aspect-ratio:4/3;border:0;border-bottom:2px solid var(--red)}
+  .f1 .strip .body{padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+  .f1 .strip .n{font-family:var(--eng);color:var(--red);font-size:26px;font-weight:700}
+  .f1 .strip .t{font-family:var(--mincho);font-size:15px;color:var(--red);font-weight:600}
+  .f1 .strip .d{font-size:11px;color:var(--ink);line-height:1.7;opacity:.85}
+
+  .section{padding:54px 40px;border-bottom:1px dashed rgba(26,23,21,.35)}
+  .section .stitle{display:flex;align-items:baseline;gap:14px;margin-bottom:24px;border-left:4px solid var(--red);padding-left:14px}
+  .section .stitle .num{font-family:var(--eng);color:var(--red);font-size:32px;font-weight:700;line-height:1}
+  .section .stitle h2{font-family:var(--mincho);font-size:26px;margin:0;font-weight:500}
+  .section .stitle .en{font-family:var(--eng);font-size:18px;color:var(--red);font-weight:700;opacity:.85}
+
+  .f1 .about{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;align-items:center}
+  .f1 .about .ph{aspect-ratio: 4/5}
+  .f1 .about .copy p{font-size:13px;line-height:2;margin:0 0 14px}
+  .f1 .about .copy h3{font-family:var(--mincho);font-size:22px;margin:0 0 14px;line-height:1.5;color:var(--red)}
+
+  .f1 .drinks{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .f1 .drinks .card{display:flex;flex-direction:column;gap:10px}
+  .f1 .drinks .card .ph{aspect-ratio:1/1}
+  .f1 .drinks .card .name{font-family:var(--mincho);font-size:16px;display:flex;justify-content:space-between;align-items:baseline}
+  .f1 .drinks .card .name .px{font-family:var(--eng);color:var(--red);font-weight:700}
+  .f1 .drinks .card .desc{font-size:11px;line-height:1.7;color:var(--mute)}
+
+  .f1 .beans{display:flex;flex-direction:column;gap:40px}
+  .f1 .beans .lead{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+  .f1 .beans .lead h3{font-family:var(--mincho);font-size:30px;margin:0 0 14px;line-height:1.4;color:var(--red)}
+  .f1 .beans .lead p{font-size:13px;line-height:2;margin:0 0 12px}
+  .f1 .beans .list{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+  .f1 .beans .b{
+    display:flex;flex-direction:column;gap:14px;
+    border:1.4px solid var(--ink);background:var(--paper);
+    overflow:hidden;
+  }
+  .f1 .beans .b .ph{aspect-ratio:5/4;width:100%;height:auto;border:0;border-bottom:1.4px solid var(--ink)}
+  .f1 .beans .b .body{padding:18px 22px 22px;display:flex;flex-direction:column;gap:10px}
+  .f1 .beans .b .row1{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+  .f1 .beans .b .info{display:flex;flex-direction:column;gap:6px;flex:1}
+  .f1 .beans .b .nm{font-family:var(--mincho);font-size:19px;line-height:1.4}
+  .f1 .beans .b .origin{font-family:var(--eng);font-size:14px;color:var(--mute);letter-spacing:1px}
+  .f1 .beans .b .tg{display:flex;gap:6px;flex-wrap:wrap}
+  .f1 .beans .b .tg span{font-size:11px;border:1px solid var(--ink);padding:2px 8px;border-radius:30px;color:var(--ink);background:var(--paper-2)}
+  .f1 .beans .b .tg span.red{background:var(--red);color:var(--paper);border-color:var(--red)}
+  .f1 .beans .b .desc{font-size:12px;color:var(--ink);line-height:1.9;margin:0;opacity:.85}
+  .f1 .beans .b .px{font-family:var(--eng);color:var(--red);font-weight:700;font-size:24px;white-space:nowrap}
+  .f1 .beans .cta-shop{
+    margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:20px;
+    border:1.6px solid var(--ink);background:var(--ink);color:var(--paper);
+    padding:22px 28px;text-decoration:none;
+  }
+  .f1 .beans .cta-shop:hover{background:var(--red);border-color:var(--red)}
+  .f1 .beans .cta-shop .l h4{font-family:var(--mincho);font-size:20px;margin:0 0 4px;color:var(--paper);font-weight:500}
+  .f1 .beans .cta-shop .l p{font-size:11px;margin:0;opacity:.75;line-height:1.6}
+  .f1 .beans .cta-shop .r{font-family:var(--eng);font-size:22px;font-weight:700;color:var(--paper);white-space:nowrap}
+
+  .f1 .insta{display:grid;grid-template-columns:1fr 2fr;gap:30px;align-items:center}
+  .f1 .insta .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .f1 .insta .grid .ph{aspect-ratio:1}
+
+  .f1 .info{display:grid;grid-template-columns:1.1fr 1fr;gap:40px}
+  .f1 .info .map{aspect-ratio:5/3;position:relative}
+  .f1 .info .map .pin{position:absolute;top:50%;left:50%;transform:translate(-50%,-100%);font-family:var(--eng);color:var(--red);font-weight:700;font-size:26px;background:var(--paper);padding:2px 10px;border:1.4px solid var(--red);border-radius:30px}
+  .f1 .info dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:14px 24px;font-size:13px}
+  .f1 .info dt{font-family:var(--eng);color:var(--red);font-weight:700}
+  .f1 .info dd{margin:0;line-height:1.8}
+
+  .footer{
+    padding:30px 40px;background:var(--ink);color:var(--paper);
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;
+  }
+  .footer .lg{font-family:var(--eng);font-size:28px;font-weight:700;color:var(--paper)}
+  .footer small{font-size:11px;opacity:.7}
+
+  /* ============= FRAME 2: Split / sticky ============= */
+  .f2 .split{display:grid;grid-template-columns: 320px 1fr;min-height:600px}
+  .f2 .side{background:var(--ink);color:var(--paper);padding:36px 26px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px dashed rgba(255,255,255,.2)}
+  .f2 .side .top{display:flex;flex-direction:column;gap:28px}
+  .f2 .side .lg{font-family:var(--eng);font-size:48px;line-height:1;color:var(--paper);font-weight:700}
+  .f2 .side .lg em{display:block;font-family:var(--hand);font-style:normal;font-size:11px;color:var(--red-soft);letter-spacing:3px;margin-top:8px;font-weight:400}
+  .f2 .side nav{display:flex;flex-direction:column;gap:14px;font-size:14px}
+  .f2 .side nav a{display:flex;justify-content:space-between;align-items:center;color:var(--paper);text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.18);padding-bottom:10px}
+  .f2 .side nav a .nm{font-family:var(--mincho)}
+  .f2 .side nav a .en{font-family:var(--eng);color:var(--red-soft);font-size:13px}
+  .f2 .side .bot{font-size:11px;line-height:1.8;opacity:.7}
+  .f2 .main{padding:0}
+  .f2 .scrollblock{padding:48px 44px;border-bottom:1px dashed rgba(26,23,21,.35);position:relative}
+  .f2 .scrollblock .num{position:absolute;top:24px;right:32px;font-family:var(--eng);color:var(--red);font-size:60px;font-weight:700;line-height:1;opacity:.85}
+  .f2 .scrollblock h2{font-family:var(--mincho);font-size:30px;margin:0 0 8px;line-height:1.4}
+  .f2 .scrollblock .en{font-family:var(--eng);color:var(--red);font-size:18px;margin-bottom:24px;display:block}
+  .f2 .hero2{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:50px 44px;align-items:center}
+  .f2 .hero2 .ph{aspect-ratio:3/4}
+  .f2 .hero2 h1{font-family:var(--mincho);font-size:42px;line-height:1.3;margin:0 0 16px;font-weight:500}
+  .f2 .hero2 h1 em{font-family:var(--eng);color:var(--red);font-style:normal;font-size:50px;font-weight:700}
+  .f2 .hero2 p{font-size:13px;line-height:2;margin:0 0 20px}
+  .f2 .drinks2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:18px}
+  .f2 .drinks2 .card{display:grid;grid-template-columns:90px 1fr;gap:14px;border:1.4px solid var(--ink);padding:12px;background:var(--paper)}
+  .f2 .drinks2 .ph{aspect-ratio:1}
+  .f2 .drinks2 .info{display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+  .f2 .drinks2 .info .nm{font-family:var(--mincho);font-size:15px;display:flex;justify-content:space-between;align-items:baseline}
+  .f2 .drinks2 .info .nm .px{font-family:var(--eng);color:var(--red);font-weight:700}
+  .f2 .drinks2 .info p{margin:0;font-size:11px;color:var(--mute);line-height:1.6}
+  .f2 .beans2{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+  .f2 .beans2 .card{border:1.4px solid var(--ink);background:var(--paper);padding:14px;display:flex;flex-direction:column;gap:10px}
+  .f2 .beans2 .ph{aspect-ratio:1}
+  .f2 .beans2 .stamp{align-self:flex-start}
+  .f2 .gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:18px}
+  .f2 .gallery .ph{aspect-ratio:1}
+  .f2 .info2{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;margin-top:18px}
+  .f2 .info2 .map{aspect-ratio:4/3}
+  .f2 .info2 dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:12px 20px;font-size:13px}
+  .f2 .info2 dt{font-family:var(--eng);color:var(--red);font-weight:700}
+
+  /* ============= FRAME 3: Stacked / centered, lots of white space ============= */
+  .f3 .head{padding:36px 40px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed rgba(26,23,21,.35)}
+  .f3 .head .links{display:flex;gap:22px;font-size:12px;letter-spacing:1.5px}
+  .f3 .hero3{padding:80px 40px 60px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:24px}
+  .f3 .hero3 .logo{margin-bottom:6px}
+  .f3 .hero3 h1{font-family:var(--mincho);font-size:60px;margin:0;line-height:1.2;font-weight:500;letter-spacing:4px}
+  .f3 .hero3 h1 em{display:block;font-family:var(--eng);color:var(--red);font-style:normal;font-size:32px;font-weight:700;margin-top:8px;letter-spacing:2px}
+  .f3 .hero3 .lede{max-width:520px;font-size:14px;line-height:2;color:var(--ink)}
+  .f3 .hero3 .scroll{font-family:var(--eng);color:var(--mute);font-size:14px;margin-top:8px}
+  .f3 .hero-img{padding:0 40px 60px}
+  .f3 .hero-img .ph{aspect-ratio:21/9}
+  .f3 .center-section{padding:80px 40px;text-align:center;border-top:1px dashed rgba(26,23,21,.35)}
+  .f3 .center-section .en-tag{font-family:var(--eng);color:var(--red);font-size:22px;font-weight:700;margin-bottom:6px}
+  .f3 .center-section h2{font-family:var(--mincho);font-size:30px;margin:0 0 12px;font-weight:500;letter-spacing:2px}
+  .f3 .center-section .lede{max-width:540px;margin:0 auto 36px;font-size:13px;line-height:2}
+  .f3 .drinks3{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1000px;margin:0 auto}
+  .f3 .drinks3 .card{display:flex;flex-direction:column;gap:8px;text-align:center}
+  .f3 .drinks3 .ph{aspect-ratio:3/4}
+  .f3 .drinks3 .nm{font-family:var(--mincho);font-size:15px;margin-top:8px}
+  .f3 .drinks3 .px{font-family:var(--eng);color:var(--red);font-weight:700;font-size:18px}
+  .f3 .beans3{max-width:920px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .f3 .beans3 .b{border:1.4px solid var(--ink);background:var(--paper);padding:18px;display:grid;grid-template-columns:80px 1fr;gap:16px;text-align:left}
+  .f3 .beans3 .ph{aspect-ratio:1}
+  .f3 .beans3 .info{display:flex;flex-direction:column;gap:6px}
+  .f3 .beans3 .nm{font-family:var(--mincho);font-size:16px;display:flex;justify-content:space-between;align-items:baseline}
+  .f3 .beans3 .px{font-family:var(--eng);color:var(--red);font-weight:700}
+  .f3 .beans3 .tg{display:flex;gap:6px;flex-wrap:wrap}
+  .f3 .beans3 .tg span{font-size:10px;border:1px solid var(--ink);padding:1px 6px;border-radius:30px;color:var(--mute)}
+  .f3 .beans3 .desc{font-size:11px;color:var(--mute);line-height:1.7;margin-top:4px}
+  .f3 .gallery3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:1000px;margin:0 auto}
+  .f3 .gallery3 .ph{aspect-ratio:1}
+  .f3 .gallery3 .ph.tall{grid-row:span 2;aspect-ratio:auto}
+  .f3 .info3{display:grid;grid-template-columns:1fr 1fr;gap:36px;max-width:1000px;margin:0 auto;text-align:left;align-items:center}
+  .f3 .info3 .map{aspect-ratio:4/3}
+  .f3 .info3 dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:14px 24px;font-size:13px}
+  .f3 .info3 dt{font-family:var(--eng);color:var(--red);font-weight:700}
+
+  /* ============= FRAME 4: Bold red / horizontal sections ============= */
+  .f4 .topnav{padding:18px 32px;display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--ink);background:var(--red);color:var(--paper)}
+  .f4 .topnav .lg{font-family:var(--eng);font-weight:700;font-size:28px;color:var(--paper)}
+  .f4 .topnav nav{display:flex;gap:18px;font-size:13px}
+  .f4 .topnav nav span{border-bottom:1px dashed rgba(255,255,255,.5);padding-bottom:2px}
+  .f4 .hero4{display:grid;grid-template-columns:1.1fr 1fr;background:var(--red);color:var(--paper);min-height:520px}
+  .f4 .hero4 .l{padding:60px 44px;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+  .f4 .hero4 h1{font-family:var(--mincho);font-size:64px;line-height:1.15;margin:0;font-weight:500;color:var(--paper)}
+  .f4 .hero4 h1 em{font-family:var(--eng);font-style:normal;font-size:60px;display:block;color:var(--paper);font-weight:700;margin-top:8px;letter-spacing:2px}
+  .f4 .hero4 .lede{font-size:14px;line-height:2;max-width:430px;color:var(--paper);opacity:.92}
+  .f4 .hero4 .meta{display:flex;gap:24px;font-size:12px;color:var(--paper);opacity:.85;letter-spacing:1px}
+  .f4 .hero4 .meta span:before{content:"●";color:var(--paper);margin-right:8px;font-size:8px;vertical-align:middle}
+  .f4 .hero4 .r{position:relative;border-left:1.5px solid var(--paper)}
+  .f4 .hero4 .r .ph{position:absolute;inset:30px;background:repeating-linear-gradient(135deg, rgba(246,241,234,.25) 0 6px, transparent 6px 12px);border-color:var(--paper);color:var(--paper)}
+  .f4 .hero4 .stamp{position:absolute;top:30px;right:40px;border-color:var(--paper);color:var(--paper)}
+  .f4 .marquee{padding:14px 0;background:var(--ink);color:var(--paper);font-family:var(--eng);font-size:22px;font-weight:700;letter-spacing:4px;white-space:nowrap;overflow:hidden;text-align:center}
+  .f4 .marquee span{margin:0 22px}
+  .f4 .marquee span:nth-child(even){color:var(--red-soft)}
+  .f4 .row4{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px dashed rgba(26,23,21,.35)}
+  .f4 .row4 > div{padding:50px 40px}
+  .f4 .row4 > div:first-child{border-right:1px dashed rgba(26,23,21,.35)}
+  .f4 .row4 h2{font-family:var(--mincho);font-size:28px;margin:0 0 14px;font-weight:500}
+  .f4 .row4 .en{font-family:var(--eng);color:var(--red);font-weight:700;margin-bottom:18px;display:block;font-size:20px}
+  .f4 .row4 p{font-size:13px;line-height:2;margin:0 0 14px}
+  .f4 .row4 .ph{aspect-ratio:4/3;margin-top:14px}
+  .f4 .drinks4{padding:60px 40px;border-bottom:1px dashed rgba(26,23,21,.35)}
+  .f4 .drinks4 .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:24px}
+  .f4 .drinks4 .head h2{font-family:var(--mincho);font-size:30px;margin:0;font-weight:500}
+  .f4 .drinks4 .head .en{font-family:var(--eng);color:var(--red);font-weight:700;font-size:22px}
+  .f4 .drinks4 .scroller{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+  .f4 .drinks4 .card{display:flex;flex-direction:column;gap:8px;border:1.4px solid var(--ink);padding:12px;background:var(--paper)}
+  .f4 .drinks4 .ph{aspect-ratio:1}
+  .f4 .drinks4 .nm{font-family:var(--mincho);font-size:13px;display:flex;justify-content:space-between;align-items:baseline}
+  .f4 .drinks4 .px{font-family:var(--eng);color:var(--red);font-weight:700}
+  .f4 .drinks4 .scroller .card .desc{font-size:10px;color:var(--mute);line-height:1.6}
+  .f4 .beans4{padding:60px 40px;background:var(--ink);color:var(--paper);border-bottom:1.5px solid var(--ink)}
+  .f4 .beans4 .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:24px}
+  .f4 .beans4 h2{font-family:var(--mincho);font-size:30px;margin:0;color:var(--paper);font-weight:500}
+  .f4 .beans4 .en{font-family:var(--eng);color:var(--red-soft);font-weight:700;font-size:22px}
+  .f4 .beans4 .list{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .f4 .beans4 .b{border:1.4px solid var(--paper);padding:14px;display:flex;flex-direction:column;gap:10px}
+  .f4 .beans4 .ph{aspect-ratio:1;border-color:var(--paper);color:var(--paper);background:repeating-linear-gradient(135deg, rgba(246,241,234,.18) 0 6px, transparent 6px 12px)}
+  .f4 .beans4 .nm{font-family:var(--mincho);font-size:15px}
+  .f4 .beans4 .tg{display:flex;gap:6px;flex-wrap:wrap}
+  .f4 .beans4 .tg span{font-size:10px;border:1px solid var(--paper);padding:1px 6px;border-radius:30px;color:var(--paper);opacity:.8}
+  .f4 .beans4 .px{font-family:var(--eng);color:var(--red-soft);font-weight:700;font-size:20px;margin-top:auto}
+  .f4 .info4{display:grid;grid-template-columns:1fr 1fr;padding:0;border-bottom:1px dashed rgba(26,23,21,.35)}
+  .f4 .info4 .map{aspect-ratio:auto;height:100%;min-height:340px;border-right:1px dashed rgba(26,23,21,.35)}
+  .f4 .info4 .info{padding:50px 40px}
+  .f4 .info4 h2{font-family:var(--mincho);font-size:28px;margin:0 0 14px;font-weight:500}
+  .f4 .info4 .en{font-family:var(--eng);color:var(--red);font-weight:700;margin-bottom:18px;display:block;font-size:20px}
+  .f4 .info4 dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:14px 24px;font-size:13px}
+  .f4 .info4 dt{font-family:var(--eng);color:var(--red);font-weight:700}
+
+  /* logo sketches frame */
+  .logo-board{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:40px;border-top:1px dashed rgba(26,23,21,.35);
+  }
+  .logo-board .item{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .logo-board .item .lab{font-family:var(--eng);color:var(--mute);font-size:14px}
+
+  /* annotations */
+  .anno{
+    position:relative;display:inline-block;
+  }
+  .anno-callout{
+    position:absolute;
+    font-family:var(--eng);color:var(--red);font-size:16px;
+    transform:rotate(-3deg);
+    white-space:nowrap;
+    pointer-events:none;
+  }
+
+  /* responsive */
+  @media (max-width: 880px){
+    .f1 .hero, .f1 .about, .f1 .beans, .f1 .info, .f1 .insta, .f4 .hero4, .f4 .row4, .f4 .info4, .f3 .beans3, .f3 .info3{grid-template-columns:1fr}
+    .f2 .split{grid-template-columns:1fr}
+    .f1 .strip, .f1 .drinks, .f2 .drinks2, .f2 .beans2, .f3 .drinks3, .f4 .drinks4 .scroller, .f4 .beans4 .list{grid-template-columns:repeat(2,1fr)}
+    .f1 .hero-l h1, .f3 .hero3 h1, .f4 .hero4 h1{font-size:38px}
+    .f3 .hero3 h1 em, .f1 .hero-l h1 em, .f4 .hero4 h1 em{font-size:32px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <h1>COCOCO 珈琲 — wireframes
+    <small>玉名 / coffee stand · one-page website · low-fi exploration</small>
+  </h1>
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-i="0"><span class="n">01</span>Editorial</button>
+    <button class="tab" data-i="1"><span class="n">02</span>Split sticky</button>
+    <button class="tab" data-i="2"><span class="n">03</span>Centered / whitespace</button>
+    <button class="tab" data-i="3"><span class="n">04</span>Bold red</button>
+    <button class="tab" data-i="4"><span class="n">L</span>Logo sketches</button>
+  </div>
+</header>
+
+<div class="legend">
+  <span class="swatch"><i class="red"></i> primary red (insta-tone)</span>
+  <span class="swatch"><i class="ink"></i> deep ink</span>
+  <span class="swatch"><i class="paper"></i> warm paper</span>
+  <span style="margin-left:auto">all sections: <b>Hero · About · Drinks · Beans · Gallery · Info</b></span>
+</div>
+
+<div class="stage">
+
+<!-- ============================== FRAME 1 ============================== -->
+<section class="frame active f1" data-screen-label="01 Editorial">
+  <div class="frame-head">
+    <div>
+      <h2>01 — Editorial / magazine</h2>
+      <div class="sub">参考サイトに近い、上品で余白多めの構成。タイポと写真を主役に、赤は差し色のみ。豆紹介はカード並列で40代の視線を意識し情報密度を上げる。</div>
+    </div>
+    <div class="tag">"ゆっくり読ませる"</div>
+  </div>
+
+  <div class="browser">
+    <div class="chrome">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="url"><span>cococo-coffee.jp</span><span>secure ✓</span></div>
+    </div>
+    <div class="canvas">
+      <div class="mnav">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="logo"><span class="l1">cococo</span><span class="l2">COFFEE</span></div>
+        </div>
+        <div class="links"><span>about</span><span>drink</span><span>beans</span><span>info</span><a href="https://cocococoffee.base.shop/" target="_blank" rel="noopener" style="color:var(--red);font-family:var(--eng);font-weight:700;text-decoration:none;font-size:15px">online shop ↗</a></div>
+        <div class="cta">@cococo.coffee0901 →</div>
+      </div>
+
+      <div class="hero">
+        <div class="hero-l">
+          <div class="kicker">TAMANA · COFFEE STAND</div>
+          <h1>毎日に、<br>そっと寄り添う<br><em>one cup.</em></h1>
+          <div class="lede">玉名のちいさなコーヒースタンド。少しずつ焙煎するから、いつでも香りが立ったままお渡しできます。お豆もテイクアウトも、ふらりと立ち寄って。</div>
+          <div class="row">
+            <span class="pill red">●  営業中 OPEN</span>
+            <span class="pill">本日のドリップ →</span>
+          </div>
+        </div>
+        <div class="hero-r">
+          <div class="ph img"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1000&q=80" alt="hero"><span class="cap">店頭 / ハンドドリップ</span></div>
+          <div class="hero-stamp"><span class="stamp">since 2024</span></div>
+        </div>
+      </div>
+
+      <div class="strip">
+        <div>
+          <div class="ph img"><img src="https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?w=600&q=80" alt="roasting"></div>
+          <div class="body"><span class="n">01</span><span class="t">少量焙煎</span><span class="d">小さなロースターで都度焙煎。鮮度のいい状態でお渡し。</span></div>
+        </div>
+        <div>
+          <div class="ph img"><img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600&q=80" alt="beans"></div>
+          <div class="body"><span class="n">02</span><span class="t">豆も買える</span><span class="d">200g/100g単位で量り売り。ご自宅用にも、贈り物にも。</span></div>
+        </div>
+        <div>
+          <div class="ph img"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80" alt="takeout"></div>
+          <div class="body"><span class="n">03</span><span class="t">テイクアウト</span><span class="d">ドリンクはすべてお持ち帰りOK。散歩のおともに。</span></div>
+        </div>
+        <div>
+          <div class="ph img"><img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=600&q=80" alt="shop"></div>
+          <div class="body"><span class="n">04</span><span class="t">玉名駅から徒歩◯分</span><span class="d">小さな看板が目印。Instagramで営業案内を更新中。</span></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="stitle"><span class="num">01.</span><h2>はじめての方へ</h2><span class="en">about us</span></div>
+        <div class="about">
+          <div class="ph img" style="aspect-ratio:4/5"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=900&q=80" alt="portrait"><span class="cap">店主 / 店内</span></div>
+          <div class="copy">
+            <h3>"カフェじゃなく、<br>コーヒースタンドです。"</h3>
+            <p>玉名にひらいた、ちいさなコーヒースタンドCOCOCO。淹れたての一杯をお渡しするのはもちろん、ご家庭でゆっくり楽しんでいただく豆も並んでいます。</p>
+            <p>長く座って過ごす場所ではなく、暮らしの中にすっと差し込まれるような場所でありたい。だから、メニューも豆も、ちょっとずつ。少しずつ焙煎して、いちばん香りが立ったところでお渡しできるように。</p>
+            <p class="label">— Owner / Roaster</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="stitle"><span class="num">02.</span><h2>本日のドリンク</h2><span class="en">drink menu</span></div>
+        <div class="drinks">
+          <div class="card"><div class="ph img"><img src="https://images.unsplash.com/photo-1518057111178-44a106bad636?w=600&q=80" alt="drip"></div><div class="name"><span>本日のドリップ</span><span class="px">¥480</span></div><div class="desc">日替わりの一杯。今日の香りはInstagramで。</div></div>
+          <div class="card"><div class="ph img"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80" alt="latte"></div><div class="name"><span>カフェラテ</span><span class="px">¥520</span></div><div class="desc">深煎り豆のミルクとあわせる、まろやかな定番。</div></div>
+          <div class="card"><div class="ph img"><img src="https://images.unsplash.com/photo-1517256064527-09c73fc73e38?w=600&q=80" alt="iced"></div><div class="name"><span>水出しアイス</span><span class="px">¥500</span></div><div class="desc">じっくり抽出。すっきり、後味やわらか。</div></div>
+          <div class="card"><div class="ph img"><img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&q=80" alt="seasonal"></div><div class="name"><span>季節のラテ</span><span class="px">¥580</span></div><div class="desc">きなこ・ほうじ茶など、和の素材で。</div></div>
+          <div class="card"><div class="ph img"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=600&q=80" alt="mocha"></div><div class="name"><span>カフェモカ</span><span class="px">¥560</span></div><div class="desc">深い甘さ。ちょっとごほうびに。</div></div>
+          <div class="card"><div class="ph img"><img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=600&q=80" alt="non coffee"></div><div class="name"><span>ノンカフェイン</span><span class="px">¥460</span></div><div class="desc">ハーブやチャイも。お子さま、夜のおともにも。</div></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="stitle"><span class="num">03.</span><h2>本日の豆</h2><span class="en">coffee beans</span></div>
+        <div class="beans">
+          <div class="lead">
+            <h3>焙煎したては、<br>いちばん香る。</h3>
+            <p>大きなロースターで一気に焼くのではなく、ちいさな釜で、その時々に必要なぶんを。だから店頭に並ぶのはいつでも、焙煎してまだ何日も経たない豆ばかり。</p>
+            <p>はじめての方には浅煎り〜中煎りの飲みやすいものを。深いコクをお探しの方には、しっかり焼きこんだ深煎りを。お好みを伺いながら、その日のご気分でお選びします。</p>
+            <div style="margin-top:18px"><span class="stamp">200g / 100g</span> <span class="label">  量り売りOK</span></div>
+          </div>
+          <div class="list">
+            <div class="b">
+              <div class="ph img"><img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=900&q=80" alt="Ethiopia"><span class="cap">Ethiopia · Yirgacheffe</span></div>
+              <div class="body">
+                <div class="row1"><div class="info"><span class="origin">— ethiopia</span><span class="nm">イルガチェフェ</span></div><span class="px">¥1,400</span></div>
+                <div class="tg"><span class="red">浅煎り</span><span>柑橘 / 花</span><span>はじめての方に</span></div>
+                <p class="desc">紅茶のように軽やかで、ふわっと花のような香り。ブラックでも飲みやすく、コーヒーがはじめての方にもおすすめできる一杯。</p>
+              </div>
+            </div>
+            <div class="b">
+              <div class="ph img"><img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=900&q=80" alt="Guatemala"><span class="cap">Guatemala · Antigua</span></div>
+              <div class="body">
+                <div class="row1"><div class="info"><span class="origin">— guatemala</span><span class="nm">アンティグア</span></div><span class="px">¥1,300</span></div>
+                <div class="tg"><span class="red">中煎り</span><span>チョコ / ナッツ</span><span>毎日のお供に</span></div>
+                <p class="desc">ビターチョコとローストナッツのような、バランスの良い味わい。朝の一杯から食後のコーヒーまで、毎日飲み飽きない定番。</p>
+              </div>
+            </div>
+            <div class="b">
+              <div class="ph img"><img src="https://images.unsplash.com/photo-1494314671902-399b18174975?w=900&q=80" alt="Mandheling"><span class="cap">Indonesia · Mandheling</span></div>
+              <div class="body">
+                <div class="row1"><div class="info"><span class="origin">— indonesia</span><span class="nm">マンデリン</span></div><span class="px">¥1,500</span></div>
+                <div class="tg"><span class="red">深煎り</span><span>苦味しっかり</span><span>40代に人気</span></div>
+                <p class="desc">どっしりとしたコクと、後味に残る深い苦味。ブラックでじっくり、あるいはミルクと合わせて。落ち着きたい時間に。</p>
+              </div>
+            </div>
+            <div class="b">
+              <div class="ph img"><img src="https://images.unsplash.com/photo-1442550528053-c431ecb55509?w=900&q=80" alt="Blend"><span class="cap">COCOCO House Blend</span></div>
+              <div class="body">
+                <div class="row1"><div class="info"><span class="origin">— house blend</span><span class="nm">COCOCO ブレンド</span></div><span class="px">¥1,200</span></div>
+                <div class="tg"><span class="red">中深煎り</span><span>ミルクと◎</span><span>うちの定番</span></div>
+                <p class="desc">COCOCOの顔となるオリジナルブレンド。やさしい甘さとほんのりとした苦味のバランス。カフェオレやラテにも相性◎。</p>
+              </div>
+            </div>
+          </div>
+          <a class="cta-shop" href="https://cocococoffee.base.shop/" target="_blank" rel="noopener">
+            <div class="l"><h4>オンラインでも豆をご購入いただけます</h4><p>cocococoffee.base.shop  ／  全国発送対応・少量からどうぞ</p></div>
+            <div class="r">visit online shop ↗</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="stitle"><span class="num">04.</span><h2>Instagram</h2><span class="en">@cococo.coffee0901</span></div>
+        <div class="insta">
+          <div>
+            <p style="font-size:13px;line-height:2;margin:0 0 16px">営業日・本日の豆・新作ドリンクは Instagram で。<br>"今日のCOCOCO"を、のぞいてみてください。</p>
+            <span class="pill ink">View on Instagram  →</span>
+          </div>
+          <div class="grid">
+            <div class="ph img"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80" alt=""></div>
+            <div class="ph img"><img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=400&q=80" alt=""></div>
+            <div class="ph img"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&q=80" alt=""></div>
+            <div class="ph img"><img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=400&q=80" alt=""></div>
+            <div class="ph img"><img src="https://images.unsplash.com/photo-1518057111178-44a106bad636?w=400&q=80" alt=""></div>
+            <div class="ph img"><img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=400&q=80" alt=""></div>
+            <div class="ph img"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=400&q=80" alt=""></div>
+            <div class="ph img"><img src="https://images.unsplash.com/photo-1494314671902-399b18174975?w=400&q=80" alt=""></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="stitle"><span class="num">05.</span><h2>店舗情報</h2><span class="en">shop info</span></div>
+        <div class="info">
+          <div class="ph img map"><img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=900&q=80" alt="map area"><span class="pin" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-100%);font-family:var(--eng);color:var(--paper);background:var(--red);font-weight:700;font-size:18px;padding:4px 14px;border-radius:30px;letter-spacing:1px">COCOCO ☕</span></div>
+          <dl>
+            <dt>shop</dt><dd>COCOCO 珈琲</dd>
+            <dt>address</dt><dd>熊本県玉名市 ◯◯◯◯</dd>
+            <dt>hours</dt><dd>10:00 — 17:00<br>(Lo. 16:30)</dd>
+            <dt>closed</dt><dd>火曜・水曜<br>※臨時休業はInstagramにて</dd>
+            <dt>tel</dt><dd>0968 — XX — XXXX</dd>
+            <dt>park</dt><dd>近隣に駐車スペース有</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="section" style="padding:0 40px;border-bottom:0">
+        <div class="owner">
+          <div class="ph img"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=900&q=80" alt="owner"><span class="cap">Owner / Roaster</span></div>
+          <div class="copy">
+            <span class="role">— owner / roaster</span>
+            <h3>「今日の一杯を、<br>今日のあなたに」</h3>
+            <p>はじめまして、COCOCO珈琲の店主です。生まれ育った玉名で、ほんのまわりの方と一杯を分かち合える場所がつくりたくて、このちいさなコーヒースタンドをはじめました。</p>
+            <p>焙煎は少量ずつ、その日必要なぶんだけ。豆の表情を見ながら、わずかにだけ足したり、引いたり。ちょっとずつ調整して、その豆が一番輝く点を探すのが、とても楽しい仕事です。</p>
+            <p>今日はどんな一杯が飲みたい気分か、カウンター越しにぶらっと語ってください。一緒にぴったりの一杯を探しましょう。</p>
+            <span class="sig">cococo coffee</span>
+            <div class="meta"><span>Tamana, Kumamoto</span><span>since 2024</span><span>@cococo.coffee0901</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="lg">COCOCO</div>
+        <small>© COCOCO 珈琲 · Tamana, Kumamoto</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FRAME 2 ============================== -->
+<section class="frame f2" data-screen-label="02 Split sticky">
+  <div class="frame-head">
+    <div>
+      <h2>02 — Split / sticky side nav</h2>
+      <div class="sub">左に固定のロゴ&ナビ、右に縦スクロール。落ち着いた構成で1ページの中でセクションをはっきり区切る。豆ターゲット（40代以上）が情報にすぐ辿りつける。</div>
+    </div>
+    <div class="tag">"迷わない一枚"</div>
+  </div>
+  <div class="browser">
+    <div class="chrome">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="url"><span>cococo-coffee.jp</span><span>secure ✓</span></div>
+    </div>
+    <div class="canvas">
+      <div class="split">
+        <aside class="side">
+          <div class="top">
+            <div class="lg">cococo<em>TAMANA COFFEE STAND</em></div>
+            <nav>
+              <a><span class="nm">はじめに</span><span class="en">about</span></a>
+              <a><span class="nm">ドリンク</span><span class="en">drink</span></a>
+              <a><span class="nm">珈琲豆</span><span class="en">beans</span></a>
+              <a><span class="nm">日々のこと</span><span class="en">journal</span></a>
+              <a><span class="nm">店舗情報</span><span class="en">info</span></a>
+            </nav>
+          </div>
+          <div class="bot">
+            玉名市◯◯◯◯<br>
+            10:00 — 17:00<br>
+            tue / wed closed<br><br>
+            instagram →<br>@cococo.coffee0901
+          </div>
+        </aside>
+
+        <main class="main">
+          <div class="hero2">
+            <div>
+              <h1>すこしずつ、<br>焙煎しています。<em>fresh, every batch.</em></h1>
+              <p>玉名のコーヒースタンド、COCOCO。<br>ふらっと寄って、ドリンクをテイクアウト。気に入ったら豆もおうちに。<br>そんな日常の真ん中にいたいお店です。</p>
+              <div class="row">
+                <span class="pill red">drink menu →</span>
+                <span class="pill">豆を見る →</span>
+              </div>
+            </div>
+            <div class="ph">hero portrait<small>淹れている手元 縦写真</small></div>
+          </div>
+
+          <div class="scrollblock">
+            <span class="num">01</span>
+            <span class="en">drink menu</span>
+            <h2>今日の一杯を、お持ち帰り。</h2>
+            <p style="font-size:13px;line-height:2;max-width:540px">仕事の合間に、買い物のついでに。<br>毎日でも飲み飽きない、やさしい味の定番ドリンクをそろえています。</p>
+            <div class="drinks2">
+              <div class="card"><div class="ph"></div><div class="info"><div class="nm"><span>本日のドリップ</span><span class="px">¥480</span></div><p>毎日替わる一杯。すっきりめ〜深めまで。</p></div></div>
+              <div class="card"><div class="ph"></div><div class="info"><div class="nm"><span>カフェラテ</span><span class="px">¥520</span></div><p>濃いめのエスプレッソとミルクのバランス。</p></div></div>
+              <div class="card"><div class="ph"></div><div class="info"><div class="nm"><span>水出しアイス</span><span class="px">¥500</span></div><p>夏の定番。すっきり後味やわらかい。</p></div></div>
+              <div class="card"><div class="ph"></div><div class="info"><div class="nm"><span>季節のラテ</span><span class="px">¥580</span></div><p>きなこ・ほうじ茶など、和素材のラテ。</p></div></div>
+            </div>
+          </div>
+
+          <div class="scrollblock">
+            <span class="num">02</span>
+            <span class="en">coffee beans</span>
+            <h2>うちの豆を、選んでみませんか。</h2>
+            <p style="font-size:13px;line-height:2;max-width:560px">少しずつ焙煎するから、店頭に並ぶのは焙煎したて。<br>お好みを伺ってからお量りします。100gから、はじめての一袋もどうぞ。</p>
+            <div class="beans2">
+              <div class="card"><div class="ph"></div><div class="stamp">light</div><div><div class="h-jp" style="font-size:15px">エチオピア</div><div style="font-size:11px;color:var(--mute);line-height:1.7;margin-top:4px">花のような香り。<br>ブラックでさらりと。</div></div><div class="px h-en" style="font-size:20px">¥1,400 / 200g</div></div>
+              <div class="card"><div class="ph"></div><div class="stamp">medium</div><div><div class="h-jp" style="font-size:15px">グアテマラ</div><div style="font-size:11px;color:var(--mute);line-height:1.7;margin-top:4px">チョコ・ナッツの<br>バランス良い定番。</div></div><div class="px h-en" style="font-size:20px">¥1,300 / 200g</div></div>
+              <div class="card"><div class="ph"></div><div class="stamp">dark</div><div><div class="h-jp" style="font-size:15px">マンデリン</div><div style="font-size:11px;color:var(--mute);line-height:1.7;margin-top:4px">どっしりした苦味。<br>ミルクと最高。</div></div><div class="px h-en" style="font-size:20px">¥1,500 / 200g</div></div>
+            </div>
+          </div>
+
+          <div class="scrollblock">
+            <span class="num">03</span>
+            <span class="en">journal</span>
+            <h2>日々の風景。</h2>
+            <p style="font-size:13px;line-height:2;max-width:540px">Instagramの投稿から、最近のお店の様子を。</p>
+            <div class="gallery">
+              <div class="ph"></div><div class="ph"></div><div class="ph"></div>
+              <div class="ph"></div><div class="ph"></div><div class="ph"></div>
+            </div>
+          </div>
+
+          <div class="scrollblock">
+            <span class="num">04</span>
+            <span class="en">shop info</span>
+            <h2>お店について。</h2>
+            <div class="info2">
+              <div class="ph map">map</div>
+              <dl>
+                <dt>address</dt><dd>熊本県玉名市 ◯◯◯◯</dd>
+                <dt>hours</dt><dd>10:00 — 17:00</dd>
+                <dt>closed</dt><dd>火 / 水 ／ 不定休あり</dd>
+                <dt>tel</dt><dd>0968 — XX — XXXX</dd>
+                <dt>insta</dt><dd>@cococo.coffee0901</dd>
+              </dl>
+            </div>
+          </div>
+
+          <div class="footer">
+            <div class="lg">cococo</div>
+            <small>© COCOCO 珈琲 / Tamana, Kumamoto</small>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FRAME 3 ============================== -->
+<section class="frame f3" data-screen-label="03 Centered">
+  <div class="frame-head">
+    <div>
+      <h2>03 — Centered, white space heavy</h2>
+      <div class="sub">参考サイト（mameocoffee, katarucoffee）に近い、ど真ん中構成。タイポと写真を大きく、余白で語る。豆も大きな写真とともに紹介し雰囲気を伝える。</div>
+    </div>
+    <div class="tag">"写真で語る"</div>
+  </div>
+  <div class="browser">
+    <div class="chrome">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="url"><span>cococo-coffee.jp</span><span>secure ✓</span></div>
+    </div>
+    <div class="canvas">
+      <div class="head">
+        <div style="display:flex;align-items:center;gap:14px">
+          <div class="logo solid"><span class="l1">cococo</span><span class="l2" style="color:rgba(255,255,255,.7)">COFFEE</span></div>
+        </div>
+        <div class="links"><span>ABOUT</span><span>DRINK</span><span>BEANS</span><span>INFO</span><span style="color:var(--red);font-family:var(--eng);font-weight:700">INSTAGRAM</span></div>
+      </div>
+
+      <div class="hero3">
+        <div class="en-tag h-en" style="font-size:18px">TAMANA — COFFEE STAND</div>
+        <h1>すこしずつ、ていねいに。<em>one little cup at a time.</em></h1>
+        <div class="lede">玉名のちいさなコーヒースタンド。焙煎は少量ずつ。<br>ふらりと立ち寄って、ドリンクも、お豆も。あなたの一杯を選びにきてください。</div>
+        <div class="scroll">↓ scroll</div>
+      </div>
+      <div class="hero-img">
+        <div class="ph">hero image — wide<small>店内 / カップ / 手元など、横長の大判写真</small></div>
+      </div>
+
+      <div class="center-section">
+        <div class="en-tag">about</div>
+        <h2>カフェではなく、コーヒースタンドです。</h2>
+        <div class="lede">座って長居するお店ではなくて、ふらっと立ち寄って、好きな一杯を持って帰る。そんな"暮らしのとなり"にあるお店を、玉名でやっています。お豆も、すこしずつ焙煎しているから、いつも新鮮。気に入った豆はそのままおうちに。</div>
+        <div class="row" style="justify-content:center">
+          <span class="pill red">drink →</span>
+          <span class="pill">beans →</span>
+        </div>
+      </div>
+
+      <div class="center-section" style="background:var(--paper-2)">
+        <div class="en-tag">drink</div>
+        <h2>本日のドリンク</h2>
+        <div class="lede">日替わりのドリップから、季節のラテまで。テイクアウトでどうぞ。</div>
+        <div class="drinks3">
+          <div class="card"><div class="ph">drip</div><div class="nm">本日のドリップ</div><div class="px">¥480</div></div>
+          <div class="card"><div class="ph">latte</div><div class="nm">カフェラテ</div><div class="px">¥520</div></div>
+          <div class="card"><div class="ph">cold brew</div><div class="nm">水出しアイス</div><div class="px">¥500</div></div>
+          <div class="card"><div class="ph">seasonal</div><div class="nm">季節のラテ</div><div class="px">¥580</div></div>
+        </div>
+      </div>
+
+      <div class="center-section">
+        <div class="en-tag">beans</div>
+        <h2>珈琲豆について</h2>
+        <div class="lede">少しずつ焙煎するから、いつでも香りの立ったお豆を。<br>はじめての方から、長くコーヒーを楽しんでこられた方まで。お好みを伺いながら、ぴったりの一袋を。</div>
+        <div class="beans3">
+          <div class="b"><div class="ph"></div><div class="info"><div class="nm"><span>エチオピア イルガチェフェ</span><span class="px">¥1,400</span></div><div class="tg"><span>浅煎り</span><span>柑橘 / 花</span></div><div class="desc">紅茶のような軽やかさ。<br>はじめての方に。</div></div></div>
+          <div class="b"><div class="ph"></div><div class="info"><div class="nm"><span>グアテマラ アンティグア</span><span class="px">¥1,300</span></div><div class="tg"><span>中煎り</span><span>チョコ・ナッツ</span></div><div class="desc">バランスの良い味わい。<br>毎日のお供に。</div></div></div>
+          <div class="b"><div class="ph"></div><div class="info"><div class="nm"><span>マンデリン</span><span class="px">¥1,500</span></div><div class="tg"><span>深煎り</span><span>しっかり苦味</span></div><div class="desc">どっしり。<br>大人のための一杯。</div></div></div>
+          <div class="b"><div class="ph"></div><div class="info"><div class="nm"><span>COCOCO ブレンド</span><span class="px">¥1,200</span></div><div class="tg"><span>中深</span><span>ミルクと◎</span></div><div class="desc">うちの定番。<br>カフェオレにも。</div></div></div>
+        </div>
+        <div style="margin-top:24px"><span class="stamp">100g / 200g 量り売り</span></div>
+      </div>
+
+      <div class="center-section" style="background:var(--paper-2)">
+        <div class="en-tag">gallery</div>
+        <h2>日々のひとこま</h2>
+        <div class="lede">Instagramより。最新の様子は @cococo.coffee0901 をどうぞ。</div>
+        <div class="gallery3">
+          <div class="ph tall"></div>
+          <div class="ph"></div>
+          <div class="ph"></div>
+          <div class="ph"></div>
+          <div class="ph"></div>
+          <div class="ph"></div>
+          <div class="ph"></div>
+        </div>
+      </div>
+
+      <div class="center-section">
+        <div class="en-tag">info</div>
+        <h2>店舗情報</h2>
+        <div class="info3">
+          <div class="ph map">map</div>
+          <dl>
+            <dt>shop</dt><dd>COCOCO 珈琲</dd>
+            <dt>address</dt><dd>熊本県玉名市 ◯◯◯◯</dd>
+            <dt>hours</dt><dd>10:00 — 17:00</dd>
+            <dt>closed</dt><dd>火・水曜（不定休あり）</dd>
+            <dt>tel</dt><dd>0968 — XX — XXXX</dd>
+            <dt>insta</dt><dd>@cococo.coffee0901</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="lg">COCOCO · Tamana</div>
+        <small>© COCOCO 珈琲</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FRAME 4 ============================== -->
+<section class="frame f4" data-screen-label="04 Bold red">
+  <div class="frame-head">
+    <div>
+      <h2>04 — Bold red / horizontal bands</h2>
+      <div class="sub">赤を大胆に使ったアプローチ。インスタの世界観に近くインパクト重視。30代女性〜のドリンク層を惹きつけ、豆セクションは黒背景でモード感を出して40代の鑑賞にも応える。</div>
+    </div>
+    <div class="tag">"主張する一枚"</div>
+  </div>
+  <div class="browser">
+    <div class="chrome">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="url"><span>cococo-coffee.jp</span><span>secure ✓</span></div>
+    </div>
+    <div class="canvas">
+      <div class="topnav">
+        <div class="lg">cococo coffee</div>
+        <nav><span>about</span><span>drink</span><span>beans</span><span>info</span><span>insta ↗</span></nav>
+      </div>
+
+      <div class="hero4">
+        <div class="l">
+          <div style="display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:2px;opacity:.85">— TAMANA · KUMAMOTO</div>
+          <h1>すこしずつ、<br>毎日の真ん中に。<em>COCOCO coffee stand.</em></h1>
+          <div class="lede">玉名のちいさなコーヒースタンド。座らなくていい。<br>ふらっと寄って、好きな一杯を持って帰る。豆も、すこしずつ焙煎しているから、いつも新鮮。</div>
+          <div class="meta">
+            <span>10:00 — 17:00</span>
+            <span>tue / wed closed</span>
+            <span>@cococo.coffee0901</span>
+          </div>
+        </div>
+        <div class="r">
+          <div class="ph">hero image<small>大判メイン写真</small></div>
+          <div class="stamp" style="position:absolute;top:30px;right:40px">since 2024</div>
+        </div>
+      </div>
+
+      <div class="marquee"><span>FRESH ROASTED</span><span>•</span><span>TAKE OUT</span><span>•</span><span>BEANS FOR HOME</span><span>•</span><span>玉名</span><span>•</span><span>COCOCO</span><span>•</span><span>FRESH ROASTED</span></div>
+
+      <div class="row4">
+        <div>
+          <span class="en">about</span>
+          <h2>カフェじゃなく、<br>"コーヒースタンド"。</h2>
+          <p>玉名にひらいた、ちいさなお店。<br>長く座って過ごす場所ではなく、暮らしの中にすっと差し込まれるような場所でありたくて、コーヒースタンドというかたちにしました。</p>
+          <p>ドリンクをテイクアウトしてもいいし、豆だけ買って帰ってもいい。お好みを伺いながら、ぴったりの一袋をお選びします。</p>
+          <div class="ph">portrait / shop<small>店主 / 店内</small></div>
+        </div>
+        <div>
+          <span class="en">our coffee</span>
+          <h2>すこしずつ、<br>焙煎しています。</h2>
+          <p>大きなロースターで一気にではなく、ちいさな釜で、その時々に必要なぶんを。だから店頭に並ぶのはいつでも、焙煎してまだ何日も経たない豆。</p>
+          <p>香りの立つ瞬間を逃さないように、注文をいただいてから挽くスタイル。淹れたてのまま、おうちまで連れて帰ってもらえます。</p>
+          <div class="ph">roasting / beans<small>焙煎 / 豆</small></div>
+        </div>
+      </div>
+
+      <div class="drinks4">
+        <div class="head">
+          <h2>本日のドリンク</h2>
+          <span class="en">→ drink menu</span>
+        </div>
+        <div class="scroller">
+          <div class="card"><div class="ph">drip</div><div class="nm"><span>ドリップ</span><span class="px">¥480</span></div><div class="desc">日替わりの一杯。</div></div>
+          <div class="card"><div class="ph">latte</div><div class="nm"><span>カフェラテ</span><span class="px">¥520</span></div><div class="desc">深煎り × ミルク。</div></div>
+          <div class="card"><div class="ph">ice</div><div class="nm"><span>水出し</span><span class="px">¥500</span></div><div class="desc">すっきり夏定番。</div></div>
+          <div class="card"><div class="ph">seasonal</div><div class="nm"><span>季節のラテ</span><span class="px">¥580</span></div><div class="desc">和素材で。</div></div>
+          <div class="card"><div class="ph">mocha</div><div class="nm"><span>カフェモカ</span><span class="px">¥560</span></div><div class="desc">ごほうびに。</div></div>
+        </div>
+      </div>
+
+      <div class="beans4">
+        <div class="head">
+          <h2>本日の豆</h2>
+          <span class="en">→ coffee beans</span>
+        </div>
+        <div class="list">
+          <div class="b"><div class="ph">eth</div><div class="nm">エチオピア</div><div class="tg"><span>浅煎り</span><span>柑橘</span></div><div class="px">¥1,400 / 200g</div></div>
+          <div class="b"><div class="ph">gua</div><div class="nm">グアテマラ</div><div class="tg"><span>中煎り</span><span>チョコ</span></div><div class="px">¥1,300 / 200g</div></div>
+          <div class="b"><div class="ph">man</div><div class="nm">マンデリン</div><div class="tg"><span>深煎り</span><span>苦み</span></div><div class="px">¥1,500 / 200g</div></div>
+          <div class="b"><div class="ph">bld</div><div class="nm">COCOCOブレンド</div><div class="tg"><span>中深</span><span>定番</span></div><div class="px">¥1,200 / 200g</div></div>
+        </div>
+      </div>
+
+      <div class="info4">
+        <div class="ph map">map / shop photo<small>地図 or 大判写真</small></div>
+        <div class="info">
+          <span class="en">visit us</span>
+          <h2>玉名のちいさなお店。</h2>
+          <dl>
+            <dt>address</dt><dd>熊本県玉名市 ◯◯◯◯</dd>
+            <dt>hours</dt><dd>10:00 — 17:00</dd>
+            <dt>closed</dt><dd>火 / 水</dd>
+            <dt>tel</dt><dd>0968 — XX — XXXX</dd>
+            <dt>insta</dt><dd>@cococo.coffee0901</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="lg">COCOCO</div>
+        <small>© COCOCO 珈琲 · Tamana, Kumamoto</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== LOGO BOARD ============================== -->
+<section class="frame f5" data-screen-label="Logo sketches">
+  <div class="frame-head">
+    <div>
+      <h2>Logo sketches — direction options</h2>
+      <div class="sub">"cococo"のo×3＝豆／カップ／円のリピートを生かしたモチーフを中心に。下記はラフ案、最終的に1案ベースで詰めていきます。</div>
+    </div>
+    <div class="tag">"oが3つ"</div>
+  </div>
+  <div class="browser">
+    <div class="chrome">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="url"><span>logo sketches</span><span>v0</span></div>
+    </div>
+    <div class="canvas">
+      <div class="logo-board">
+
+        <div class="item">
+          <!-- Option A: circle wordmark -->
+          <svg viewBox="0 0 200 200" width="160" height="160" aria-label="Option A">
+            <circle cx="100" cy="100" r="82" fill="none" stroke="#1a1715" stroke-width="2"/>
+            <text x="100" y="92" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="42" fill="#c8362b">cococo</text>
+            <text x="100" y="116" text-anchor="middle" font-family="Klee One, sans-serif" font-size="12" letter-spacing="4" fill="#1a1715">TAMANA · COFFEE</text>
+            <text x="100" y="138" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="11" fill="#1a1715">珈琲スタンド</text>
+          </svg>
+          <span class="lab">A — circular stamp</span>
+        </div>
+
+        <div class="item">
+          <!-- Option B: 3 beans -->
+          <svg viewBox="0 0 200 200" width="160" height="160" aria-label="Option B">
+            <ellipse cx="65" cy="85" rx="22" ry="28" fill="#c8362b"/>
+            <path d="M65 60 Q60 85 65 110" stroke="#f6f1ea" stroke-width="2" fill="none"/>
+            <ellipse cx="100" cy="85" rx="22" ry="28" fill="#1a1715"/>
+            <path d="M100 60 Q95 85 100 110" stroke="#f6f1ea" stroke-width="2" fill="none"/>
+            <ellipse cx="135" cy="85" rx="22" ry="28" fill="#c8362b"/>
+            <path d="M135 60 Q130 85 135 110" stroke="#f6f1ea" stroke-width="2" fill="none"/>
+            <text x="100" y="160" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="34" fill="#1a1715">cococo</text>
+            <text x="100" y="180" text-anchor="middle" font-family="Klee One, sans-serif" font-size="9" letter-spacing="3" fill="#1a1715">COFFEE STAND</text>
+          </svg>
+          <span class="lab">B — 3 beans mark</span>
+        </div>
+
+        <div class="item">
+          <!-- Option C: cups -->
+          <svg viewBox="0 0 200 200" width="160" height="160" aria-label="Option C">
+            <g fill="none" stroke="#1a1715" stroke-width="2.4">
+              <circle cx="60" cy="80" r="22"/>
+              <circle cx="100" cy="80" r="22"/>
+              <circle cx="140" cy="80" r="22"/>
+            </g>
+            <circle cx="60" cy="80" r="10" fill="#c8362b"/>
+            <circle cx="100" cy="80" r="10" fill="#c8362b"/>
+            <circle cx="140" cy="80" r="10" fill="#c8362b"/>
+            <text x="100" y="135" text-anchor="middle" font-family="Shippori Mincho, serif" font-weight="500" font-size="28" letter-spacing="6" fill="#1a1715">COCOCO</text>
+            <text x="100" y="158" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="18" fill="#c8362b">— coffee stand —</text>
+            <text x="100" y="180" text-anchor="middle" font-family="Klee One, sans-serif" font-size="9" letter-spacing="3" fill="#1a1715">玉 名</text>
+          </svg>
+          <span class="lab">C — 3 dots / "o-o-o"</span>
+        </div>
+
+        <div class="item">
+          <!-- Option D: handwritten only -->
+          <svg viewBox="0 0 200 200" width="160" height="160" aria-label="Option D">
+            <rect x="10" y="10" width="180" height="180" fill="#c8362b"/>
+            <text x="100" y="85" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="50" fill="#f6f1ea">cococo</text>
+            <line x1="60" y1="100" x2="140" y2="100" stroke="#f6f1ea" stroke-width="1.4"/>
+            <text x="100" y="125" text-anchor="middle" font-family="Klee One, sans-serif" font-size="10" letter-spacing="4" fill="#f6f1ea">COFFEE — STAND</text>
+            <text x="100" y="155" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="13" letter-spacing="6" fill="#f6f1ea">珈 琲</text>
+            <text x="100" y="180" text-anchor="middle" font-family="Klee One, sans-serif" font-size="9" letter-spacing="3" fill="#f6f1ea">TAMANA · KUMAMOTO</text>
+          </svg>
+          <span class="lab">D — red badge / sticker</span>
+        </div>
+
+        <div class="item">
+          <!-- Option E: minimal mincho -->
+          <svg viewBox="0 0 200 200" width="160" height="160" aria-label="Option E">
+            <text x="100" y="80" text-anchor="middle" font-family="Shippori Mincho, serif" font-weight="500" font-size="36" letter-spacing="2" fill="#1a1715">珈琲</text>
+            <line x1="50" y1="95" x2="150" y2="95" stroke="#c8362b" stroke-width="1.6"/>
+            <text x="100" y="125" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="40" fill="#c8362b">cococo</text>
+            <text x="100" y="160" text-anchor="middle" font-family="Klee One, sans-serif" font-size="10" letter-spacing="5" fill="#1a1715">TAMANA COFFEE STAND</text>
+          </svg>
+          <span class="lab">E — mincho × script</span>
+        </div>
+
+        <div class="item">
+          <!-- Option F: cup with steam -->
+          <svg viewBox="0 0 200 200" width="160" height="160" aria-label="Option F">
+            <g stroke="#1a1715" stroke-width="2.2" fill="none" stroke-linecap="round">
+              <path d="M55 90 Q55 80 60 78 Q60 70 65 70 Q65 60 70 60"/>
+              <path d="M85 90 Q85 80 90 78 Q90 70 95 70 Q95 60 100 60"/>
+              <path d="M115 90 Q115 80 120 78 Q120 70 125 70 Q125 60 130 60"/>
+            </g>
+            <rect x="50" y="92" width="100" height="48" rx="6" fill="#c8362b"/>
+            <path d="M150 100 Q170 100 170 116 Q170 132 150 132" fill="none" stroke="#c8362b" stroke-width="6"/>
+            <text x="100" y="170" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="32" fill="#1a1715">cococo</text>
+            <text x="100" y="188" text-anchor="middle" font-family="Klee One, sans-serif" font-size="8" letter-spacing="3" fill="#1a1715">COFFEE STAND · 玉名</text>
+          </svg>
+          <span class="lab">F — cup mark</span>
+        </div>
+
+        <div class="item">
+          <!-- Option G: stencil-ish stamp -->
+          <svg viewBox="0 0 200 200" width="160" height="160" aria-label="Option G">
+            <rect x="20" y="60" width="160" height="80" fill="none" stroke="#1a1715" stroke-width="2"/>
+            <rect x="14" y="54" width="160" height="80" fill="none" stroke="#c8362b" stroke-width="2"/>
+            <text x="100" y="95" text-anchor="middle" font-family="Shippori Mincho, serif" font-weight="600" font-size="28" letter-spacing="8" fill="#1a1715">COCOCO</text>
+            <text x="100" y="118" text-anchor="middle" font-family="Klee One, sans-serif" font-size="11" letter-spacing="4" fill="#c8362b">— 珈琲 —</text>
+            <text x="100" y="165" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="20" fill="#1a1715">fresh roasted, small batch</text>
+          </svg>
+          <span class="lab">G — letterpress label</span>
+        </div>
+
+        <div class="item">
+          <!-- Option H: rounded blob -->
+          <svg viewBox="0 0 200 200" width="160" height="160" aria-label="Option H">
+            <path d="M100 18 C 140 18 182 50 182 100 C 182 150 140 182 100 182 C 60 182 18 150 18 100 C 18 50 60 18 100 18 Z" fill="#1a1715"/>
+            <text x="100" y="92" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="44" fill="#f6f1ea">cococo</text>
+            <line x1="60" y1="105" x2="140" y2="105" stroke="#c8362b" stroke-width="1.4"/>
+            <text x="100" y="125" text-anchor="middle" font-family="Klee One, sans-serif" font-size="9" letter-spacing="5" fill="#f6f1ea">COFFEE STAND</text>
+            <text x="100" y="148" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="11" letter-spacing="6" fill="#c8362b">玉 名</text>
+          </svg>
+          <span class="lab">H — black coin</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /stage -->
+
+<script>
+  const tabs=document.querySelectorAll('.tab');
+  const frames=document.querySelectorAll('.frame');
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    const i=+t.dataset.i;
+    tabs.forEach(x=>x.classList.toggle('active',+x.dataset.i===i));
+    frames.forEach((f,fi)=>f.classList.toggle('active',fi===i));
+    window.scrollTo({top:0,behavior:'smooth'});
+  }));
+</script>
+</body>
+</html>
