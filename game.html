@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>COCOCO珈琲 — タップで珈琲</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="description" content="並んでる間に遊べる、ちいさな珈琲タップゲーム。">
+<meta name="theme-color" content="#c8362b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@400;500;700&family=Klee+One:wght@400;600&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a1715;
+    --paper:#f6f1ea;
+    --paper-2:#efe7db;
+    --red:#c8362b;
+    --red-soft:#e26b5e;
+    --gold:#c9a14a;
+    --mute:#8a847d;
+    --hand:"Klee One","Kaisei Decol",sans-serif;
+    --eng:"Caveat",cursive;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  body{
+    background:radial-gradient(circle at 50% 0%, #fbf5ec 0%, #e8ddc9 100%);
+    color:var(--ink);font-family:var(--hand);line-height:1.5;
+    display:flex;flex-direction:column;align-items:center;
+    touch-action:manipulation;
+  }
+
+  /* ===== TOP BAR ===== */
+  .topbar{
+    width:100%;max-width:520px;padding:14px 18px 6px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .brand{
+    display:flex;align-items:center;gap:8px;
+    font-family:var(--eng);font-size:22px;color:var(--red);font-weight:700;
+  }
+  .brand small{font-family:var(--hand);font-size:11px;color:var(--mute);letter-spacing:1px}
+  .home-link{
+    font-size:11px;color:var(--mute);
+    border:1px solid rgba(138,132,125,.4);border-radius:20px;
+    padding:4px 10px;
+  }
+
+  /* ===== STATS ===== */
+  .stats{
+    width:100%;max-width:520px;padding:0 18px;
+    display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;
+  }
+  .stat{
+    background:rgba(255,255,255,.65);backdrop-filter:blur(6px);
+    border:1px solid rgba(26,23,21,.08);border-radius:14px;
+    padding:8px 12px;
+  }
+  .stat__label{font-size:10px;color:var(--mute);letter-spacing:2px}
+  .stat__value{font-family:var(--eng);font-size:24px;font-weight:700;color:var(--ink);line-height:1.1}
+  .stat__sub{font-size:10px;color:var(--mute);margin-top:2px}
+
+  /* ===== STAGE ===== */
+  .stage{
+    flex:1;width:100%;max-width:520px;
+    position:relative;
+    display:flex;align-items:center;justify-content:center;
+    padding:8px 18px;
+    min-height:280px;
+  }
+  .cup{
+    position:relative;
+    width:min(62vw,260px);aspect-ratio:1;
+    cursor:pointer;
+    transition:transform .08s ease;
+    filter:drop-shadow(0 12px 24px rgba(26,23,21,.18));
+  }
+  .cup:active{transform:scale(.94)}
+  .cup svg{width:100%;height:100%;display:block;overflow:visible}
+  .steam{
+    position:absolute;left:50%;top:-2%;transform:translateX(-50%);
+    width:60%;height:30%;pointer-events:none;
+  }
+  .steam span{
+    position:absolute;bottom:0;width:14px;height:14px;border-radius:50%;
+    background:rgba(255,255,255,.55);filter:blur(4px);
+    animation:rise 2.6s linear infinite;
+  }
+  .steam span:nth-child(1){left:20%;animation-delay:0s}
+  .steam span:nth-child(2){left:48%;animation-delay:.7s;width:18px;height:18px}
+  .steam span:nth-child(3){left:72%;animation-delay:1.3s}
+  @keyframes rise{
+    0%{transform:translateY(20px) scale(.4);opacity:0}
+    20%{opacity:.7}
+    100%{transform:translateY(-90px) scale(1.4);opacity:0}
+  }
+
+  /* Floating +N */
+  .float{
+    position:absolute;pointer-events:none;
+    font-family:var(--eng);font-weight:700;font-size:30px;color:var(--red);
+    text-shadow:0 2px 0 rgba(255,255,255,.6);
+    animation:floatUp 1s ease-out forwards;
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(0) scale(.8);opacity:0}
+    20%{opacity:1}
+    100%{transform:translateY(-80px) scale(1.2);opacity:0}
+  }
+
+  /* Bonus bean */
+  .bean{
+    position:absolute;width:38px;height:48px;cursor:pointer;
+    animation:beanFall 5s linear forwards;
+    filter:drop-shadow(0 4px 6px rgba(0,0,0,.25));
+    z-index:5;
+  }
+  @keyframes beanFall{
+    0%{transform:translateY(-40px) rotate(0)}
+    100%{transform:translateY(110vh) rotate(540deg)}
+  }
+  .bean.pop{animation:beanPop .4s ease-out forwards}
+  @keyframes beanPop{
+    0%{transform:scale(1)}
+    100%{transform:scale(2);opacity:0}
+  }
+
+  /* Tap hint */
+  .hint{
+    position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
+    font-size:12px;color:var(--mute);letter-spacing:2px;
+    pointer-events:none;
+  }
+  .hint.hide{opacity:0;transition:opacity .5s}
+
+  /* ===== SHOP ===== */
+  .shop{
+    width:100%;max-width:520px;
+    background:linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.95));
+    border-top:1px solid rgba(26,23,21,.08);
+    border-radius:18px 18px 0 0;
+    padding:10px 14px 16px;
+    box-shadow:0 -6px 20px rgba(26,23,21,.06);
+  }
+  .shop__title{
+    text-align:center;font-size:11px;letter-spacing:4px;color:var(--mute);
+    margin-bottom:8px;
+  }
+  .shop__title::before,.shop__title::after{
+    content:'—— ';
+  }
+  .shop__title::after{content:' ——'}
+
+  .tabs{
+    display:flex;gap:6px;margin-bottom:10px;
+  }
+  .tab{
+    flex:1;padding:8px;border-radius:10px;
+    background:rgba(0,0,0,.04);font-size:13px;color:var(--ink);
+    text-align:center;cursor:pointer;border:1px solid transparent;
+  }
+  .tab.active{
+    background:var(--red);color:var(--paper);border-color:var(--red);
+  }
+  .items{
+    display:flex;flex-direction:column;gap:6px;
+    max-height:38vh;overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .item{
+    display:flex;align-items:center;gap:10px;
+    padding:8px 10px;border-radius:12px;
+    background:rgba(0,0,0,.025);border:1px solid rgba(26,23,21,.06);
+    cursor:pointer;transition:transform .1s, background .2s;
+  }
+  .item:active{transform:scale(.98)}
+  .item.cant{opacity:.45;cursor:not-allowed}
+  .item.can{background:rgba(200,54,43,.06);border-color:rgba(200,54,43,.2)}
+  .item__icon{
+    width:42px;height:42px;border-radius:10px;flex-shrink:0;
+    background:var(--paper-2);
+    display:flex;align-items:center;justify-content:center;font-size:24px;
+  }
+  .item__body{flex:1;min-width:0}
+  .item__name{font-size:14px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px}
+  .item__owned{
+    font-family:var(--eng);font-size:14px;color:var(--mute);font-weight:700;
+  }
+  .item__desc{font-size:11px;color:var(--mute);margin-top:1px;line-height:1.4}
+  .item__price{
+    font-family:var(--eng);font-size:18px;font-weight:700;color:var(--red);
+    text-align:right;flex-shrink:0;line-height:1.1;
+  }
+  .item__price small{display:block;font-size:9px;color:var(--mute);font-family:var(--hand);font-weight:400}
+
+  /* ===== TOAST ===== */
+  .toast{
+    position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-80px);
+    background:var(--ink);color:var(--paper);
+    padding:8px 16px;border-radius:30px;font-size:12px;
+    z-index:100;opacity:0;transition:transform .3s, opacity .3s;
+    pointer-events:none;white-space:nowrap;
+  }
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+  /* ===== RESET ===== */
+  .footer{
+    width:100%;max-width:520px;padding:6px 14px 4px;
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:10px;color:var(--mute);
+  }
+  .reset{
+    background:none;border:none;font:inherit;color:var(--mute);
+    text-decoration:underline;cursor:pointer;padding:4px;
+  }
+
+  /* Tall device tweak */
+  @media (min-height:780px){
+    .stage{min-height:340px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">COCOCO <small>tap & brew</small></div>
+  <a class="home-link" href="index.html">← お店へ</a>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="stat__label">BEANS</div>
+    <div class="stat__value" id="beans">0</div>
+    <div class="stat__sub" id="tapPower">1 / tap</div>
+  </div>
+  <div class="stat">
+    <div class="stat__label">PER SEC</div>
+    <div class="stat__value" id="perSec">0</div>
+    <div class="stat__sub" id="totalLabel">total — 0</div>
+  </div>
+</div>
+
+<div class="stage" id="stage">
+  <div class="cup" id="cup" aria-label="淹れる">
+    <div class="steam"><span></span><span></span><span></span></div>
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <!-- saucer -->
+      <ellipse cx="100" cy="172" rx="78" ry="10" fill="#1a1715" opacity=".12"/>
+      <!-- handle -->
+      <path d="M150 95 Q185 95 185 125 Q185 155 150 155" fill="none" stroke="#f6f1ea" stroke-width="10" stroke-linecap="round"/>
+      <path d="M150 105 Q175 105 175 125 Q175 145 150 145" fill="none" stroke="#c8362b" stroke-width="4" stroke-linecap="round"/>
+      <!-- cup body -->
+      <path d="M30 85 L40 165 Q42 175 52 175 L148 175 Q158 175 160 165 L170 85 Z" fill="#f6f1ea" stroke="#1a1715" stroke-width="2.5"/>
+      <!-- rim -->
+      <ellipse cx="100" cy="85" rx="70" ry="14" fill="#1a1715"/>
+      <ellipse cx="100" cy="84" rx="66" ry="11" fill="#3b2418"/>
+      <!-- coffee surface highlight -->
+      <ellipse cx="88" cy="82" rx="20" ry="4" fill="#7a4a32" opacity=".6"/>
+      <!-- red stripe -->
+      <path d="M32 100 L168 100" stroke="#c8362b" stroke-width="3" opacity=".85"/>
+      <!-- logo dot -->
+      <circle cx="100" cy="130" r="14" fill="none" stroke="#c8362b" stroke-width="2"/>
+      <text x="100" y="135" text-anchor="middle" font-family="Caveat,cursive" font-size="14" font-weight="700" fill="#c8362b">cc</text>
+    </svg>
+  </div>
+  <div class="hint" id="hint">TAP THE CUP</div>
+</div>
+
+<div class="shop">
+  <div class="shop__title" id="shopTitle">SHOP</div>
+  <div class="tabs">
+    <div class="tab active" data-tab="upgrades">道具をそろえる</div>
+    <div class="tab" data-tab="staff">スタッフを雇う</div>
+  </div>
+  <div class="items" id="items"></div>
+</div>
+
+<div class="footer">
+  <span id="version">v1.0 · 並んでる間にどうぞ</span>
+  <button class="reset" id="reset">最初から</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const SAVE_KEY = 'cococo_tap_save_v1';
+
+  const UPGRADES = [
+    {id:'spoon',    name:'木のスプーン',     emoji:'🥄', desc:'1タップ +1',  base:15,   inc:0.15, power:1},
+    {id:'mug',      name:'大きめのマグ',     emoji:'☕', desc:'1タップ +3',  base:120,  inc:0.15, power:3},
+    {id:'grinder',  name:'手挽きミル',       emoji:'⚙️', desc:'1タップ +8',  base:900,  inc:0.15, power:8},
+    {id:'kettle',   name:'銅のケトル',       emoji:'🫖', desc:'1タップ +25', base:6500, inc:0.15, power:25},
+    {id:'dripper',  name:'波佐見焼ドリッパー',emoji:'🍶', desc:'1タップ +80', base:48000,inc:0.15, power:80},
+    {id:'gold_cup', name:'金継ぎカップ',     emoji:'🏆', desc:'1タップ +400',base:380000,inc:0.15,power:400},
+  ];
+
+  const STAFF = [
+    {id:'cat',      name:'看板ねこ',       emoji:'🐈', desc:'毎秒 +1',   base:30,    inc:0.15, perSec:1},
+    {id:'helper',   name:'手伝いの友達',   emoji:'🧑', desc:'毎秒 +5',   base:250,   inc:0.15, perSec:5},
+    {id:'barista',  name:'バリスタ',       emoji:'👨‍🍳', desc:'毎秒 +20',  base:2200,  inc:0.15, perSec:20},
+    {id:'roaster',  name:'焙煎士',         emoji:'🔥', desc:'毎秒 +90',  base:18000, inc:0.15, perSec:90},
+    {id:'truck',    name:'移動販売車',     emoji:'🚚', desc:'毎秒 +400', base:140000,inc:0.15, perSec:400},
+    {id:'farm',     name:'契約農園',       emoji:'🌱', desc:'毎秒 +2000',base:1100000,inc:0.15,perSec:2000},
+  ];
+
+  const state = loadState();
+
+  // ===== DOM =====
+  const $ = id => document.getElementById(id);
+  const beansEl = $('beans');
+  const perSecEl = $('perSec');
+  const tapPowerEl = $('tapPower');
+  const totalLabel = $('totalLabel');
+  const itemsEl = $('items');
+  const cup = $('cup');
+  const stage = $('stage');
+  const toastEl = $('toast');
+  const hint = $('hint');
+
+  let currentTab = 'upgrades';
+
+  // ===== Number formatting =====
+  function fmt(n){
+    if (n < 1000) return Math.floor(n).toString();
+    const units = ['','K','M','B','T','Qa','Qi','Sx','Sp'];
+    let i = 0;
+    while (n >= 1000 && i < units.length-1){ n /= 1000; i++; }
+    return n.toFixed(n < 10 ? 2 : n < 100 ? 1 : 0) + units[i];
+  }
+
+  function priceOf(def, owned){
+    return Math.ceil(def.base * Math.pow(1 + def.inc, owned));
+  }
+
+  function tapPower(){
+    let p = 1;
+    for (const u of UPGRADES){
+      p += (state.upgrades[u.id]||0) * u.power;
+    }
+    return p;
+  }
+  function perSec(){
+    let s = 0;
+    for (const u of STAFF){
+      s += (state.staff[u.id]||0) * u.perSec;
+    }
+    return s;
+  }
+
+  function render(){
+    beansEl.textContent = fmt(state.beans);
+    perSecEl.textContent = fmt(perSec());
+    tapPowerEl.textContent = fmt(tapPower()) + ' / tap';
+    totalLabel.textContent = 'total — ' + fmt(state.total);
+    renderShop();
+  }
+
+  function renderShop(){
+    const list = currentTab === 'upgrades' ? UPGRADES : STAFF;
+    const ownedMap = currentTab === 'upgrades' ? state.upgrades : state.staff;
+    itemsEl.innerHTML = '';
+    list.forEach(def => {
+      const owned = ownedMap[def.id] || 0;
+      const price = priceOf(def, owned);
+      const can = state.beans >= price;
+      const row = document.createElement('div');
+      row.className = 'item ' + (can ? 'can' : 'cant');
+      row.innerHTML = `
+        <div class="item__icon">${def.emoji}</div>
+        <div class="item__body">
+          <div class="item__name">${def.name} <span class="item__owned">${owned > 0 ? '×'+owned : ''}</span></div>
+          <div class="item__desc">${def.desc}</div>
+        </div>
+        <div class="item__price">${fmt(price)}<small>BEANS</small></div>
+      `;
+      row.addEventListener('click', () => buy(def, currentTab));
+      itemsEl.appendChild(row);
+    });
+  }
+
+  function buy(def, kind){
+    const map = kind === 'upgrades' ? state.upgrades : state.staff;
+    const owned = map[def.id] || 0;
+    const price = priceOf(def, owned);
+    if (state.beans < price){
+      toast('豆が足りないよ');
+      return;
+    }
+    state.beans -= price;
+    map[def.id] = owned + 1;
+    toast(def.name + ' をゲット');
+    save();
+    render();
+  }
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(()=>toastEl.classList.remove('show'), 1400);
+  }
+
+  // ===== Tap =====
+  let hintHidden = false;
+  function doTap(e){
+    const power = tapPower();
+    state.beans += power;
+    state.total += power;
+    state.taps += 1;
+
+    // floating +N
+    const rect = stage.getBoundingClientRect();
+    let x, y;
+    if (e.touches && e.touches[0]){
+      x = e.touches[0].clientX - rect.left;
+      y = e.touches[0].clientY - rect.top;
+    } else {
+      x = e.clientX - rect.left;
+      y = e.clientY - rect.top;
+    }
+    const f = document.createElement('div');
+    f.className = 'float';
+    f.textContent = '+' + fmt(power);
+    f.style.left = (x - 20) + 'px';
+    f.style.top  = (y - 20) + 'px';
+    stage.appendChild(f);
+    setTimeout(()=>f.remove(), 1000);
+
+    if (!hintHidden){
+      hint.classList.add('hide');
+      hintHidden = true;
+    }
+    render();
+  }
+  cup.addEventListener('click', doTap);
+
+  // ===== Bonus bean (random falling) =====
+  function spawnBean(){
+    const b = document.createElement('div');
+    b.className = 'bean';
+    b.innerHTML = `<svg viewBox="0 0 40 50" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="20" cy="25" rx="15" ry="22" fill="#5b2e1a" stroke="#1a0d05" stroke-width="2"/>
+      <path d="M20 5 Q22 25 20 45" fill="none" stroke="#1a0d05" stroke-width="2"/>
+    </svg>`;
+    const rect = stage.getBoundingClientRect();
+    const left = Math.random() * (rect.width - 60) + 20;
+    b.style.left = left + 'px';
+    b.style.top = '0px';
+    b.addEventListener('click', e => {
+      e.stopPropagation();
+      const bonus = Math.max(15, Math.floor(perSec()*30 + tapPower()*15));
+      state.beans += bonus;
+      state.total += bonus;
+      const rect2 = stage.getBoundingClientRect();
+      const bRect = b.getBoundingClientRect();
+      const f = document.createElement('div');
+      f.className = 'float';
+      f.textContent = '+' + fmt(bonus) + '!';
+      f.style.left = (bRect.left - rect2.left) + 'px';
+      f.style.top  = (bRect.top - rect2.top) + 'px';
+      f.style.color = '#c9a14a';
+      f.style.fontSize = '36px';
+      stage.appendChild(f);
+      b.classList.add('pop');
+      setTimeout(()=>{ f.remove(); b.remove(); }, 400);
+      toast('ボーナス +' + fmt(bonus));
+      render();
+    });
+    stage.appendChild(b);
+    setTimeout(()=>b.remove(), 5200);
+  }
+  function scheduleBean(){
+    const delay = 18000 + Math.random()*22000; // 18-40s
+    setTimeout(()=>{ spawnBean(); scheduleBean(); }, delay);
+  }
+  scheduleBean();
+
+  // ===== Tabs =====
+  document.querySelectorAll('.tab').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      currentTab = t.dataset.tab;
+      renderShop();
+    });
+  });
+
+  // ===== Reset =====
+  $('reset').addEventListener('click', () => {
+    if (confirm('豆もスタッフも、ぜんぶゼロから?')){
+      localStorage.removeItem(SAVE_KEY);
+      location.reload();
+    }
+  });
+
+  // ===== Save / Load =====
+  function loadState(){
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (raw){
+        const s = JSON.parse(raw);
+        // offline earnings
+        const now = Date.now();
+        const last = s.lastTick || now;
+        const dt = Math.min((now - last) / 1000, 60*60*4); // cap 4h
+        s.upgrades = s.upgrades || {};
+        s.staff = s.staff || {};
+        let off = 0;
+        for (const u of STAFF){
+          off += (s.staff[u.id]||0) * u.perSec * dt;
+        }
+        if (off > 0){
+          s.beans = (s.beans||0) + off;
+          s.total = (s.total||0) + off;
+          s._offline = Math.floor(off);
+        }
+        s.lastTick = now;
+        return s;
+      }
+    } catch(e){}
+    return { beans:0, total:0, taps:0, upgrades:{}, staff:{}, lastTick:Date.now() };
+  }
+  function save(){
+    state.lastTick = Date.now();
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch(e){}
+  }
+
+  // ===== Tick =====
+  let lastFrame = performance.now();
+  function loop(now){
+    const dt = (now - lastFrame) / 1000;
+    lastFrame = now;
+    const inc = perSec() * dt;
+    if (inc > 0){
+      state.beans += inc;
+      state.total += inc;
+    }
+    render();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  // periodic save
+  setInterval(save, 5000);
+  window.addEventListener('beforeunload', save);
+  window.addEventListener('visibilitychange', save);
+
+  // offline earnings toast
+  if (state._offline && state._offline > 0){
+    setTimeout(()=>toast('おかえりなさい +' + fmt(state._offline) + ' BEANS'), 600);
+    delete state._offline;
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
