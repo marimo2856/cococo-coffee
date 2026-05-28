@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <title>COCOCO珈琲 — 玉名のちいさなコーヒースタンド</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="熊本県玉名市のちいさなコーヒースタンドCOCOCO珈琲。少量焙煎の新鮮な豆とテイクアウトドリンク。">
+<meta name="description" content="熊本県玉名市のちいさなコーヒースタンドCOCOCO珈琲。スペシャルティコーヒー豆を少量焙煎。テイクアウトドリンクとコーヒー豆の販売。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@400;500;700&family=Klee+One:wght@400;600&family=Zen+Kurenaido&family=Shippori+Mincho:wght@400;500;600&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Dancing+Script:wght@400;500;600;700&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#1a1715;
@@ -15,53 +15,59 @@
     --paper-2:#efe7db;
     --red:#c8362b;
     --red-soft:#e26b5e;
-    --mute:#8a847d;
-    --hand:"Klee One","Kaisei Decol",sans-serif;
-    --mincho:"Shippori Mincho","Hiragino Mincho ProN",serif;
-    --eng:"Caveat",cursive;
+    --mute:#9a948d;
+    --maru:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+    --gothic:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+    --eng:"Cormorant Garamond",Georgia,serif;
+    --script:"Dancing Script",cursive;
+    --hand:"Klee One","Hiragino Maru Gothic ProN",sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--paper);color:var(--ink);font-family:var(--hand);line-height:1.8}
+  body{background:var(--paper);color:var(--ink);font-family:var(--gothic);font-weight:400;line-height:1.9;font-size:14px}
   img{max-width:100%;display:block}
   a{text-decoration:none;color:inherit}
 
   /* ===== NAV ===== */
   .nav{
     position:fixed;top:0;left:0;right:0;z-index:100;
-    background:rgba(200,54,43,.95);
-    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    border-bottom:1px solid rgba(26,23,21,.15);
-    transition:box-shadow .3s;
-    color:var(--paper);
+    transition:background .4s,box-shadow .4s;
   }
-  .nav.scrolled{box-shadow:0 2px 16px rgba(200,54,43,.2)}
+  .nav--top{background:transparent}
+  .nav--scroll{background:rgba(246,241,234,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(26,23,21,.08)}
   .nav__inner{
-    max-width:1100px;margin:0 auto;padding:0 24px;
-    display:flex;align-items:center;justify-content:space-between;height:60px;
+    max-width:1200px;margin:0 auto;padding:0 40px;
+    display:flex;align-items:center;justify-content:space-between;height:72px;
   }
   .nav__logo{
-    display:flex;align-items:center;gap:10px;
+    font-family:var(--script);font-weight:600;font-size:24px;letter-spacing:1px;
+    transition:color .4s;
   }
-  .nav__logo-circle{
-    width:42px;height:42px;border:1.5px solid var(--paper);border-radius:50%;
-    display:flex;align-items:center;justify-content:center;flex-direction:column;
-    font-family:var(--eng);font-weight:700;font-size:12px;line-height:1;color:var(--paper);
+  .nav--top .nav__logo{color:var(--paper)}
+  .nav--scroll .nav__logo{color:var(--ink)}
+  .nav__links{display:flex;gap:32px;list-style:none;font-size:12px;letter-spacing:1.5px}
+  .nav__links a{transition:color .4s,opacity .3s}
+  .nav--top .nav__links a{color:var(--paper)}
+  .nav--scroll .nav__links a{color:var(--ink)}
+  .nav__links a:hover{opacity:.55}
+  .nav__links a.cta{
+    border-radius:30px;padding:8px 20px;font-size:11px;letter-spacing:1px;
+    transition:all .3s;
   }
-  .nav__logo-circle small{font-family:var(--hand);font-size:7px;color:rgba(246,241,234,.7);letter-spacing:1px;font-weight:400}
-  .nav__links{display:flex;gap:20px;list-style:none;font-size:13px}
-  .nav__links a{color:var(--paper);transition:opacity .3s;position:relative}
-  .nav__links a:hover{opacity:.7}
-  .nav__links a.cta{color:var(--paper);font-family:var(--eng);font-weight:700;font-size:15px;border:1px solid var(--paper);border-radius:30px;padding:4px 14px}
+  .nav--top .nav__links a.cta{border:1px solid rgba(246,241,234,.6);color:var(--paper)}
+  .nav--scroll .nav__links a.cta{background:var(--red);border:1px solid var(--red);color:var(--paper)}
+  .nav__links a.cta:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
   .nav__hamburger{
     display:none;background:none;border:none;cursor:pointer;padding:4px;
-    flex-direction:column;gap:5px;
+    flex-direction:column;gap:6px;
   }
-  .nav__hamburger span{display:block;width:22px;height:2px;background:var(--paper);transition:.3s}
+  .nav__hamburger span{display:block;width:24px;height:1.5px;transition:.3s}
+  .nav--top .nav__hamburger span{background:var(--paper)}
+  .nav--scroll .nav__hamburger span{background:var(--ink)}
 
   /* ===== HERO ===== */
   .hero{
-    position:relative;min-height:100vh;
+    position:relative;height:100vh;min-height:600px;
     display:flex;align-items:center;justify-content:center;
     overflow:hidden;
   }
@@ -69,273 +75,307 @@
     position:absolute;inset:0;
     background:url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1800&q=80') center/cover no-repeat;
   }
-  .hero__bg::after{
-    content:'';position:absolute;inset:0;
-    background:linear-gradient(180deg, rgba(26,23,21,.35) 0%, rgba(26,23,21,.55) 100%);
+  .hero__overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(26,23,21,.25) 0%, rgba(26,23,21,.50) 100%);
   }
   .hero__content{
     position:relative;z-index:2;text-align:center;
-    padding:120px 24px 80px;color:var(--paper);
-    max-width:700px;
+    padding:0 40px;color:var(--paper);max-width:680px;
   }
-  .hero__kicker{
-    font-size:13px;letter-spacing:3px;opacity:.85;margin-bottom:20px;
-    display:flex;align-items:center;justify-content:center;gap:12px;
-  }
-  .hero__kicker::before,.hero__kicker::after{
-    content:'';display:inline-block;width:30px;height:1px;background:rgba(246,241,234,.5);
+  .hero__sub{
+    font-family:var(--script);font-size:18px;letter-spacing:2px;opacity:.8;margin-bottom:24px;
   }
   .hero__title{
-    font-family:var(--mincho);font-weight:500;
-    font-size:clamp(2.2rem,5.5vw,3.5rem);line-height:1.3;
-    margin-bottom:12px;
-  }
-  .hero__title em{
-    font-family:var(--eng);font-style:normal;font-weight:700;
-    font-size:clamp(2.5rem,6vw,4rem);
-    display:inline-block;transform:rotate(-2deg) translateY(4px);
-    text-shadow:2px 2px 0 rgba(0,0,0,.2);
+    font-family:var(--maru);font-weight:500;
+    font-size:clamp(2rem,5vw,3.2rem);line-height:1.4;
+    margin-bottom:20px;
   }
   .hero__lead{
-    font-size:clamp(.85rem,1.4vw,1rem);line-height:2;
-    max-width:480px;margin:0 auto 32px;opacity:.92;
+    font-size:14px;line-height:2.2;opacity:.88;margin-bottom:40px;
   }
-  .hero__actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .pill{
-    display:inline-flex;align-items:center;gap:6px;
-    border:1.4px solid var(--paper);border-radius:30px;padding:8px 20px;
-    font-size:13px;color:var(--paper);background:transparent;
-    transition:all .3s;cursor:pointer;
+  .hero__btn{
+    display:inline-block;
+    border:1px solid rgba(246,241,234,.7);border-radius:0;padding:14px 40px;
+    font-family:var(--eng);font-size:13px;letter-spacing:3px;color:var(--paper);
+    transition:all .3s;
   }
-  .pill:hover{background:rgba(246,241,234,.15)}
-  .pill.red{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-  .pill.red:hover{background:var(--red);border-color:var(--red)}
-  .hero__stamp{
-    position:absolute;top:100px;right:40px;z-index:3;
-    display:inline-block;border:1.5px solid var(--paper);color:var(--paper);
-    padding:4px 12px;font-family:var(--eng);font-size:18px;
-    transform:rotate(-4deg);border-radius:6px;letter-spacing:1px;font-weight:700;
-    opacity:.7;
+  .hero__btn:hover{background:var(--paper);color:var(--ink)}
+  .hero__scroll{
+    position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+    font-family:var(--eng);font-size:11px;letter-spacing:2px;color:var(--paper);opacity:.6;
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+  }
+  .hero__scroll-line{width:1px;height:40px;background:var(--paper);opacity:.4}
+
+  /* ===== SECTION COMMON ===== */
+  .sec{padding:120px 40px}
+  .sec__inner{max-width:1000px;margin:0 auto}
+  .sec__label{
+    font-family:var(--script);font-size:28px;letter-spacing:1px;color:var(--red);
+    margin-bottom:16px;display:block;
+  }
+  .sec__title{
+    font-family:var(--maru);font-size:clamp(1.4rem,3vw,2rem);font-weight:500;
+    line-height:1.5;margin-bottom:20px;
+  }
+  .sec__lead{font-size:14px;line-height:2.2;color:var(--mute);max-width:560px;margin-bottom:48px}
+  .sec__divider{
+    width:40px;height:1px;background:var(--red);margin-bottom:48px;
+  }
+
+  /* ===== CONCEPT (ABOUT) ===== */
+  .concept__body{display:flex;gap:80px;align-items:center}
+  .concept__img{flex:1;min-width:0}
+  .concept__img img{width:100%;aspect-ratio:3/4;object-fit:cover}
+  .concept__text{flex:1;min-width:0}
+  .concept__text h3{
+    font-family:var(--hand);font-size:clamp(1.5rem,3.5vw,2.2rem);
+    font-weight:400;line-height:1.6;margin-bottom:28px;color:var(--ink);
+  }
+  .concept__text p{font-size:14px;line-height:2.2;margin-bottom:16px;color:rgba(26,23,21,.75)}
+  .concept__text .sig{
+    font-family:var(--eng);font-size:14px;letter-spacing:2px;color:var(--mute);margin-top:32px;display:block;
   }
 
   /* ===== FEATURES ===== */
-  .features{
-    padding:80px 24px;
-    background:var(--paper);
-    border-bottom:1px dashed rgba(26,23,21,.2);
-  }
+  .features{background:var(--paper-2)}
   .features__grid{
-    max-width:1000px;margin:0 auto;
-    display:grid;grid-template-columns:repeat(2,1fr);gap:24px;
+    display:grid;grid-template-columns:repeat(2,1fr);gap:32px;
+    margin-top:60px;
   }
-  .features__item{
-    border:1.4px solid var(--ink);
-    background:var(--paper);
-    display:flex;flex-direction:column;
-    overflow:hidden;
-    transition:box-shadow .3s;
+  .features__item{display:flex;flex-direction:column;background:var(--paper);overflow:hidden}
+  .features__img{overflow:hidden}
+  .features__img img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .6s}
+  .features__item:hover .features__img img{transform:scale(1.03)}
+  .features__body{padding:28px 32px}
+  .features__num{
+    font-family:var(--eng);font-size:36px;font-weight:600;color:var(--red);
+    line-height:1;margin-bottom:12px;display:block;
   }
-  .features__item:hover{box-shadow:6px 6px 0 rgba(200,54,43,.15)}
-  .features__img{
-    aspect-ratio:16/9;overflow:hidden;
-    border-bottom:3px solid var(--red);
+  .features__name{
+    font-family:var(--maru);font-size:16px;font-weight:500;margin-bottom:12px;display:block;
   }
-  .features__img img{width:100%;height:100%;object-fit:cover}
-  .features__body{padding:22px 24px;display:flex;flex-direction:column;gap:8px}
-  .features__num{font-family:var(--eng);color:var(--red);font-size:30px;font-weight:700}
-  .features__title{font-family:var(--mincho);font-size:17px;color:var(--red);font-weight:600}
-  .features__desc{font-size:12px;line-height:1.8;opacity:.85}
+  .features__desc{font-size:13px;line-height:2;color:var(--mute)}
 
-  /* ===== SECTIONS ===== */
-  .section{
-    padding:70px 24px;
-    border-bottom:1px dashed rgba(26,23,21,.2);
-  }
-  .section--red{background:var(--red);color:var(--paper)}
-  .section--red .section__head{border-left-color:var(--paper)}
-  .section--red .section__num{color:var(--paper)}
-  .section--red .section__en{color:var(--paper)}
-  .section--red .drink-card__desc{color:rgba(246,241,234,.7)}
-  .section--red .drink-card__price{color:var(--paper)}
-  .section--red .drink-card__name{color:var(--paper)}
-  .section__inner{max-width:1000px;margin:0 auto}
-  .section__head{
-    display:flex;align-items:baseline;gap:14px;margin-bottom:32px;
-    border-left:4px solid var(--red);padding-left:14px;
-  }
-  .section__num{font-family:var(--eng);color:var(--red);font-size:36px;font-weight:700;line-height:1}
-  .section__title{font-family:var(--mincho);font-size:clamp(1.2rem,3vw,1.6rem);font-weight:500}
-  .section__en{font-family:var(--eng);font-size:18px;color:var(--red);font-weight:700;opacity:.85}
+  /* ===== FULL-WIDTH IMAGE BREAK ===== */
+  .img-break{width:100%;overflow:hidden}
+  .img-break img{width:100%;height:420px;object-fit:cover}
 
-  /* ===== ABOUT ===== */
-  .about__body{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;align-items:center}
-  .about__img{aspect-ratio:4/5;overflow:hidden;position:relative}
-  .about__img img{width:100%;height:100%;object-fit:cover}
-  .about__img .cap{position:absolute;left:8px;bottom:8px;background:rgba(26,23,21,.78);color:var(--paper);font-size:10px;letter-spacing:1px;padding:2px 8px;border-radius:2px}
-  .about__copy h3{font-family:var(--mincho);font-size:clamp(1.1rem,2.5vw,1.4rem);line-height:1.5;color:var(--red);margin-bottom:16px}
-  .about__copy p{font-size:13px;line-height:2;margin-bottom:14px}
-  .about__copy .label{font-size:11px;letter-spacing:1.5px;color:var(--mute);text-transform:uppercase}
-
-  /* ===== DRINKS ===== */
-  .drinks__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .drink-card{display:flex;flex-direction:column;gap:10px}
-  .drink-card__img{aspect-ratio:1;overflow:hidden}
-  .drink-card__img img{width:100%;height:100%;object-fit:cover}
-  .drink-card__name{font-family:var(--mincho);font-size:15px;display:flex;justify-content:space-between;align-items:baseline}
-  .drink-card__price{font-family:var(--eng);color:var(--red);font-weight:700}
-  .drink-card__desc{font-size:11px;line-height:1.7;color:var(--mute)}
+  /* ===== DRINK ===== */
+  .drink__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+  .drink-card__img{overflow:hidden;margin-bottom:16px}
+  .drink-card__img img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .6s}
+  .drink-card__img:hover img{transform:scale(1.03)}
+  .drink-card__info{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .drink-card__name{font-family:var(--maru);font-size:15px;font-weight:500}
+  .drink-card__price{font-family:var(--eng);font-size:16px;color:var(--red);font-weight:600}
+  .drink-card__desc{font-size:12px;line-height:1.8;color:var(--mute)}
 
   /* ===== BEANS ===== */
-  .beans__lead{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:36px}
-  .beans__lead h3{font-family:var(--mincho);font-size:clamp(1.2rem,3vw,1.8rem);line-height:1.4;color:var(--red);margin-bottom:14px}
-  .beans__lead p{font-size:13px;line-height:2;margin-bottom:12px}
-  .stamp{
-    display:inline-block;border:1.5px solid var(--red);color:var(--red);
-    padding:3px 10px;font-family:var(--eng);font-size:18px;transform:rotate(-4deg);
-    border-radius:6px;letter-spacing:1px;font-weight:700;
+  .beans__story{display:flex;gap:80px;align-items:center;margin-bottom:64px}
+  .beans__story-img{flex:1;min-width:0;overflow:hidden}
+  .beans__story-img img{width:100%;aspect-ratio:4/5;object-fit:cover}
+  .beans__story-text{flex:1;min-width:0}
+  .beans__story-text h3{
+    font-family:var(--maru);font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:500;
+    line-height:1.7;color:var(--red);margin-bottom:24px;
   }
-  .beans__list{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-bottom:28px}
-  .bean-card{
-    border:1.4px solid var(--ink);background:var(--paper);overflow:hidden;
-    display:flex;flex-direction:column;
+  .beans__story-text p{font-size:14px;line-height:2.2;color:rgba(26,23,21,.75);margin-bottom:16px}
+  .beans__story-text .sig{
+    font-family:var(--eng);font-size:13px;letter-spacing:2px;color:var(--mute);margin-top:28px;display:block;
   }
-  .bean-card__img{aspect-ratio:5/4;overflow:hidden;border-bottom:1.4px solid var(--ink)}
-  .bean-card__img img{width:100%;height:100%;object-fit:cover}
-  .bean-card__img .cap{position:absolute;left:8px;bottom:8px;background:rgba(26,23,21,.78);color:var(--paper);font-size:10px;letter-spacing:1px;padding:2px 8px;border-radius:2px}
-  .bean-card__body{padding:18px 22px;display:flex;flex-direction:column;gap:10px}
-  .bean-card__row{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
-  .bean-card__origin{font-family:var(--eng);font-size:14px;color:var(--mute);letter-spacing:1px}
-  .bean-card__name{font-family:var(--mincho);font-size:18px;line-height:1.4}
-  .bean-card__price{font-family:var(--eng);color:var(--red);font-weight:700;font-size:22px;white-space:nowrap}
-  .bean-card__tags{display:flex;gap:6px;flex-wrap:wrap}
-  .bean-card__tags span{font-size:11px;border:1px solid var(--ink);padding:2px 8px;border-radius:30px;background:var(--paper-2)}
-  .bean-card__tags span.red{background:var(--red);color:var(--paper);border-color:var(--red)}
-  .bean-card__desc{font-size:12px;line-height:1.9;opacity:.85}
+  .beans__steps{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-bottom:64px;
+  }
+  .beans__step{display:flex;flex-direction:column;background:var(--paper);overflow:hidden}
+  .beans__step-img{overflow:hidden}
+  .beans__step-img img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s}
+  .beans__step:hover .beans__step-img img{transform:scale(1.03)}
+  .beans__step-body{padding:24px 28px}
+  .beans__step-num{
+    font-family:var(--eng);font-size:32px;font-weight:600;color:var(--red);
+    line-height:1;margin-bottom:12px;display:block;
+  }
+  .beans__step-title{
+    font-family:var(--maru);font-size:15px;font-weight:500;margin-bottom:12px;display:block;
+  }
+  .beans__step-desc{font-size:13px;line-height:2;color:var(--mute)}
+
+  /* ===== BEANS LINEUP ===== */
+  .beans__lineup{margin-bottom:48px}
+  .beans__lineup-head{text-align:center;margin-bottom:40px}
+  .beans__lineup-head h3{
+    font-family:var(--hand);font-size:clamp(1.3rem,3vw,1.8rem);font-weight:400;
+    line-height:1.5;color:var(--ink);margin-bottom:12px;
+  }
+  .beans__lineup-head p{font-size:13px;line-height:2;color:var(--mute);max-width:520px;margin:0 auto}
+  .beans__lineup-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;
+  }
+  .bean-card{background:var(--paper);padding:28px 26px;display:flex;flex-direction:column}
+  .bean-card__roast{
+    position:relative;height:6px;border-radius:3px;margin-bottom:20px;
+    background:linear-gradient(90deg,#d9b38a 0%,#b07a47 45%,#7a4a2a 72%,#4a2c18 100%);
+  }
+  .bean-card__roast i{
+    position:absolute;top:50%;transform:translate(-50%,-50%);
+    width:13px;height:13px;border-radius:50%;background:var(--paper);
+    border:2px solid var(--ink);box-shadow:0 1px 3px rgba(26,23,21,.25);
+  }
+  .bean-card__head{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+  .bean-card__name{font-family:var(--maru);font-size:16px;font-weight:500;color:var(--ink)}
+  .bean-card__roast-label{font-family:var(--eng);font-size:11px;letter-spacing:1px;color:var(--red)}
+  .bean-card__note{font-size:13px;line-height:1.9;color:rgba(26,23,21,.7)}
+  .beans__lineup-help{
+    text-align:center;font-size:13px;line-height:2;color:var(--mute);
+    margin-top:32px;
+  }
+  .beans__lineup-help b{color:var(--red);font-weight:500}
+
   .cta-shop{
-    display:flex;justify-content:space-between;align-items:center;gap:20px;
-    border:1.6px solid var(--red);background:var(--red);color:var(--paper);
-    padding:22px 28px;transition:background .3s,border-color .3s;
+    display:flex;justify-content:space-between;align-items:center;
+    background:var(--red);color:var(--paper);padding:32px 40px;
+    transition:background .3s;
   }
-  .cta-shop:hover{background:var(--ink);border-color:var(--ink)}
-  .cta-shop h4{font-family:var(--mincho);font-size:18px;font-weight:500;margin-bottom:4px}
-  .cta-shop p{font-size:11px;opacity:.75;line-height:1.6}
-  .cta-shop .r{font-family:var(--eng);font-size:20px;font-weight:700;white-space:nowrap}
+  .cta-shop:hover{background:var(--ink)}
+  .cta-shop__text h4{font-family:var(--maru);font-size:18px;font-weight:500;margin-bottom:6px}
+  .cta-shop__text p{font-size:12px;opacity:.75}
+  .cta-shop__arrow{font-family:var(--eng);font-size:18px;letter-spacing:2px}
 
   /* ===== INSTAGRAM ===== */
-  .insta__body{display:grid;grid-template-columns:1fr 2fr;gap:30px;align-items:center}
-  .insta__text p{font-size:13px;line-height:2;margin-bottom:16px}
-  .insta__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-  .insta__grid .img{aspect-ratio:1;overflow:hidden}
-  .insta__grid .img img{width:100%;height:100%;object-fit:cover}
-  .pill-link{
-    display:inline-flex;align-items:center;gap:6px;
-    border:1.4px solid var(--red);border-radius:30px;padding:8px 18px;
-    font-size:12px;background:var(--red);color:var(--paper);
+  .insta{}
+  .insta__body{display:flex;gap:48px;align-items:center}
+  .insta__text{flex:0 0 280px}
+  .insta__text p{font-size:14px;line-height:2.2;color:rgba(26,23,21,.75);margin-bottom:24px}
+  .insta__link{
+    display:inline-block;font-family:var(--eng);font-size:13px;letter-spacing:2px;
+    border:1px solid var(--red);color:var(--red);padding:12px 28px;
     transition:all .3s;
   }
-  .pill-link:hover{background:var(--ink);border-color:var(--ink)}
+  .insta__link:hover{background:var(--red);color:var(--paper)}
+  .insta__grid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .insta__grid img{width:100%;aspect-ratio:1;object-fit:cover}
 
   /* ===== INFO ===== */
-  .info__body{display:grid;grid-template-columns:1.1fr 1fr;gap:40px}
-  .info__map{aspect-ratio:5/3;overflow:hidden;position:relative}
-  .info__map img{width:100%;height:100%;object-fit:cover}
+  .info__body{display:flex;gap:60px;align-items:start}
+  .info__map{flex:1.2;min-width:0;overflow:hidden;position:relative}
+  .info__map img{width:100%;aspect-ratio:4/3;object-fit:cover}
   .info__map .pin{
     position:absolute;top:50%;left:50%;transform:translate(-50%,-100%);
-    font-family:var(--eng);color:var(--paper);background:var(--red);
-    font-weight:700;font-size:16px;padding:4px 14px;border-radius:30px;letter-spacing:1px;
+    background:var(--red);color:var(--paper);
+    font-family:var(--eng);font-weight:600;font-size:14px;
+    padding:6px 18px;letter-spacing:1px;
   }
-  .info__dl{display:grid;grid-template-columns:auto 1fr;gap:14px 24px;font-size:13px;align-content:start}
-  .info__dl dt{font-family:var(--eng);color:var(--red);font-weight:700}
-  .info__dl dd{line-height:1.8}
+  .info__detail{flex:1;min-width:0}
+  .info__dl{display:grid;grid-template-columns:80px 1fr;gap:20px 24px;font-size:14px}
+  .info__dl dt{font-family:var(--eng);font-weight:600;color:var(--red);font-size:13px;letter-spacing:1px}
+  .info__dl dd{line-height:1.9}
 
   /* ===== OWNER ===== */
-  .owner{
-    background:var(--red);color:var(--paper);
-    border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  .owner{background:var(--red);color:var(--paper)}
+  .owner__body{display:flex;gap:80px;align-items:center}
+  .owner__img{flex:0 0 320px}
+  .owner__img img{width:100%;aspect-ratio:3/4;object-fit:cover}
+  .owner__text{flex:1}
+  .owner__role{
+    font-family:var(--eng);font-size:13px;letter-spacing:3px;
+    opacity:.7;margin-bottom:24px;display:block;
   }
-  .owner__body{
-    max-width:1000px;margin:0 auto;padding:60px 24px;
-    display:grid;grid-template-columns:1fr 1.2fr;gap:50px;align-items:center;
+  .owner__text h3{
+    font-family:var(--maru);font-size:clamp(1.3rem,3vw,1.8rem);
+    font-weight:500;line-height:1.6;margin-bottom:20px;
   }
-  .owner__img{aspect-ratio:1;overflow:hidden}
-  .owner__img img{width:100%;height:100%;object-fit:cover}
-  .owner__role{font-family:var(--eng);font-size:18px;opacity:.85;margin-bottom:20px;display:block;letter-spacing:1px}
-  .owner__copy h3{font-family:var(--mincho);font-size:clamp(1.3rem,3vw,1.8rem);line-height:1.4;font-weight:500;margin-bottom:12px}
-  .owner__copy p{font-size:13px;line-height:2;margin-bottom:12px;opacity:.95}
+  .owner__text p{font-size:14px;line-height:2.2;opacity:.9;margin-bottom:14px}
   .owner__sig{
-    font-family:var(--eng);font-size:28px;font-weight:700;
-    margin-top:16px;letter-spacing:1px;transform:rotate(-3deg);
-    display:inline-block;border-bottom:1.5px solid var(--paper);padding:0 8px 2px;
+    font-family:var(--script);font-size:28px;font-weight:600;letter-spacing:1px;
+    margin-top:28px;display:block;opacity:.8;
   }
-  .owner__meta{display:flex;gap:20px;flex-wrap:wrap;margin-top:24px;font-size:11px;letter-spacing:1px;opacity:.85}
-  .owner__meta span::before{content:"●";margin-right:6px;font-size:7px;vertical-align:middle}
+  .owner__meta{
+    display:flex;gap:24px;margin-top:20px;font-family:var(--eng);
+    font-size:11px;letter-spacing:2px;opacity:.6;
+  }
+  .owner__invite{
+    font-size:14px;line-height:2.2;opacity:.95;
+    margin-top:28px;padding-top:24px;
+    border-top:1px solid rgba(246,241,234,.25);
+  }
+  .owner__shop{
+    display:inline-flex;align-items:center;gap:10px;margin-top:18px;
+    border:1px solid rgba(246,241,234,.6);border-radius:30px;
+    padding:12px 30px;font-family:var(--eng);font-size:13px;letter-spacing:2px;
+    color:var(--paper);transition:all .3s;
+  }
+  .owner__shop:hover{background:var(--paper);color:var(--red);border-color:var(--paper)}
 
   /* ===== FOOTER ===== */
-  .footer{
-    background:var(--red);color:var(--paper);
-  }
-  .footer__photos{
-    display:grid;grid-template-columns:repeat(3,1fr);
-  }
-  .footer__photos .img{aspect-ratio:16/9;overflow:hidden}
-  .footer__photos .img img{width:100%;height:100%;object-fit:cover}
+  .footer__photos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px}
+  .footer__photos img{width:100%;aspect-ratio:1;object-fit:cover}
   .footer__bar{
-    padding:28px 40px;
+    background:var(--ink);color:var(--paper);
+    padding:36px 40px;
     display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
   }
-  .footer__logo{font-family:var(--eng);font-size:28px;font-weight:700}
-  .footer__copy{font-size:11px;opacity:.7}
+  .footer__logo{font-family:var(--script);font-size:28px;font-weight:600;letter-spacing:1px}
+  .footer__shop{font-family:var(--eng);font-size:12px;letter-spacing:1.5px;color:var(--paper);opacity:.72;transition:opacity .3s}
+  .footer__shop:hover{opacity:1}
+  .footer__copy{font-size:11px;opacity:.5;letter-spacing:1px}
 
   /* ===== RESPONSIVE ===== */
-  @media (max-width:880px){
-    .nav__links{display:none;position:absolute;top:60px;left:0;right:0;background:var(--red);padding:20px 24px;flex-direction:column;gap:16px;border-bottom:1px solid rgba(26,23,21,.15)}
+  @media(max-width:880px){
+    .sec{padding:80px 24px}
+    .nav__inner{padding:0 24px}
+    .nav__links{
+      display:none;position:absolute;top:72px;left:0;right:0;
+      background:var(--paper);padding:24px;flex-direction:column;gap:20px;
+      border-bottom:1px solid rgba(26,23,21,.1);
+    }
     .nav__links.open{display:flex}
+    .nav__links.open a{color:var(--ink)!important}
+    .nav__links.open a.cta{border-color:var(--ink)!important;color:var(--ink)!important}
     .nav__hamburger{display:flex}
-    .hero__stamp{display:none}
-    .features__grid{grid-template-columns:repeat(2,1fr)}
-    .features{padding:50px 24px}
-    .about__body{grid-template-columns:1fr;gap:30px}
-    .about__img{aspect-ratio:3/2}
-    .drinks__grid{grid-template-columns:repeat(2,1fr);gap:16px}
-    .beans__lead{grid-template-columns:1fr}
-    .beans__list{grid-template-columns:1fr}
-    .insta__body{grid-template-columns:1fr}
-    .insta__grid{grid-template-columns:repeat(4,1fr)}
-    .info__body{grid-template-columns:1fr;gap:30px}
-    .owner__body{grid-template-columns:1fr;gap:30px;text-align:center}
+    .concept__body{flex-direction:column;gap:40px}
+    .features__grid{grid-template-columns:1fr 1fr;gap:24px}
+    .drink__grid{grid-template-columns:repeat(2,1fr);gap:24px}
+    .beans__story{flex-direction:column;gap:40px}
+    .beans__steps{grid-template-columns:1fr;gap:24px}
+    .beans__step-body{padding:20px 24px}
+    .insta__body{flex-direction:column;gap:32px}
+    .insta__text{flex:none;width:100%}
+    .info__body{flex-direction:column;gap:32px}
+    .owner__body{flex-direction:column;gap:40px;text-align:center}
+    .owner__img{flex:none;width:100%;max-width:320px;margin:0 auto}
     .owner__meta{justify-content:center}
     .footer__photos{grid-template-columns:1fr 1fr}
-    .footer__photos .img:last-child{display:none}
-    .cta-shop{flex-direction:column;text-align:center;gap:12px}
+    .cta-shop{flex-direction:column;text-align:center;gap:16px;padding:28px 24px}
+    .img-break img{height:280px}
   }
-  @media (max-width:560px){
+  @media(max-width:560px){
+    .sec{padding:64px 20px}
     .features__grid{grid-template-columns:1fr}
-    .features{padding:40px 24px}
-    .drinks__grid{grid-template-columns:1fr}
+    .drink__grid{grid-template-columns:1fr}
     .insta__grid{grid-template-columns:repeat(2,1fr)}
-    .footer__photos{grid-template-columns:1fr}
-    .footer__photos .img:last-child{display:block}
+    .footer__photos{grid-template-columns:1fr 1fr}
+    .hero__content{padding:0 20px}
   }
 
   /* ===== FADE IN ===== */
-  .fade-in{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}
+  .fade-in{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
   .fade-in.visible{opacity:1;transform:translateY(0)}
 </style>
 </head>
 <body>
 
 <!-- ===== NAV ===== -->
-<nav class="nav" id="nav">
+<nav class="nav nav--top" id="nav">
   <div class="nav__inner">
-    <a href="#" class="nav__logo">
-      <div class="nav__logo-circle"><span>cococo</span><small>COFFEE</small></div>
-    </a>
+    <a href="#" class="nav__logo">COCOCO COFFEE</a>
     <ul class="nav__links" id="navLinks">
-      <li><a href="#about">about</a></li>
-      <li><a href="#drink">drink</a></li>
-      <li><a href="#beans">beans</a></li>
-      <li><a href="#info">info</a></li>
-      <li><a href="https://cocococoffee.base.shop/" target="_blank" rel="noopener" class="cta">online shop ↗</a></li>
+      <li><a href="#about">ABOUT</a></li>
+      <li><a href="#drink">MENU</a></li>
+      <li><a href="#beans">BEANS</a></li>
+      <li><a href="#info">INFO</a></li>
+      <li><a href="https://cocococoffee.base.shop/" target="_blank" rel="noopener" class="cta">ONLINE SHOP</a></li>
     </ul>
     <button class="nav__hamburger" id="hamburger" aria-label="メニュー">
       <span></span><span></span><span></span>
@@ -346,282 +386,307 @@
 <!-- ===== HERO ===== -->
 <section class="hero" id="hero">
   <div class="hero__bg"></div>
+  <div class="hero__overlay"></div>
   <div class="hero__content">
-    <div class="hero__kicker">TAMANA · COFFEE STAND</div>
-    <h1 class="hero__title">COCOCO珈琲<br><em>one cup.</em></h1>
-    <p class="hero__lead">玉名のちいさなコーヒースタンド。<br>少しずつ焙煎するから、いつでも香りが立ったままお渡しできます。<br>お豆もテイクアウトも、ふらりと立ち寄って。</p>
-    <div class="hero__actions">
-      <a href="#drink" class="pill red">●  本日のドリップ →</a>
-      <a href="#beans" class="pill">豆を見る →</a>
+    <div class="hero__sub">TAMANA, KUMAMOTO — COFFEE STAND</div>
+    <h1 class="hero__title">一杯ずつ、<br>丁寧に届けるコーヒー</h1>
+    <p class="hero__lead">玉名のちいさなコーヒースタンド。<br>スペシャルティコーヒー豆を少量ずつ焙煎して、<br>いつも新鮮な一杯をお渡しします。</p>
+    <a href="https://cocococoffee.base.shop/" target="_blank" rel="noopener" class="hero__btn">ONLINE SHOP</a>
+  </div>
+  <div class="hero__scroll">
+    <span>scroll</span>
+    <div class="hero__scroll-line"></div>
+  </div>
+</section>
+
+<!-- ===== CONCEPT ===== -->
+<section class="sec" id="about" style="background:#fff">
+  <div class="sec__inner">
+    <span class="sec__label">About Us</span>
+    <div class="sec__divider"></div>
+    <div class="concept__body fade-in">
+      <div class="concept__img">
+        <img src="images/IMG_8429.jpg" alt="COCOCO珈琲 店内">
+      </div>
+      <div class="concept__text">
+        <h3>通りすがりの、<br>いつもの一杯。</h3>
+        <p>人生は一度きり。ふたりでずっとやりたかったコーヒースタンドを、思い切ってはじめました。珈琲や豆へのこだわりは夫が、店頭でお客さまをお迎えするのは妻が。夫婦ふたりで営むちいさなお店です。</p>
+        <p>テイクアウト専門店ですが、1杯ずつ丁寧に淹れさせていただいています。多少お時間をいただきますが、その時間も大切にしています。キッチンカーやPOPUPの出店もありますので、見かけたらぜひお声がけください。</p>
+        <span class="sig">— COCOCO 夫婦</span>
+      </div>
     </div>
   </div>
-  <div class="hero__stamp">since 2024</div>
 </section>
 
 <!-- ===== FEATURES ===== -->
-<section class="features">
-  <div class="features__grid">
-    <div class="features__item">
-      <div class="features__img"><img src="https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?w=600&q=80" alt="少量焙煎"></div>
-      <div class="features__body">
-        <span class="features__num">01</span>
-        <span class="features__title">少量焙煎</span>
-        <span class="features__desc">小さなロースターで都度焙煎。鮮度のいい状態でお渡し。</span>
+<section class="sec features">
+  <div class="sec__inner">
+    <span class="sec__label">Our Features</span>
+    <h2 class="sec__title">COCOCOの4つのこだわり</h2>
+    <div class="sec__divider"></div>
+    <div class="features__grid fade-in">
+      <div class="features__item">
+        <div class="features__img"><img src="https://images.unsplash.com/photo-1599639957043-f3aa5c986398?w=600&q=80" alt="生豆のハンドピック"></div>
+        <div class="features__body">
+          <span class="features__num">01</span>
+          <span class="features__name">少量焙煎だから、いつも新鮮</span>
+          <p class="features__desc">焙煎は少量ずつ、必要なぶんだけ。生豆の段階で一粒ずつ欠点豆を取り除き、焼いた後もチェック。少量だからできる丁寧さです。</p>
+        </div>
       </div>
-    </div>
-    <div class="features__item">
-      <div class="features__img"><img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600&q=80" alt="豆も買える"></div>
-      <div class="features__body">
-        <span class="features__num">02</span>
-        <span class="features__title">豆も買える</span>
-        <span class="features__desc">200g/100g単位で量り売り。ご自宅用にも、贈り物にも。</span>
+      <div class="features__item">
+        <div class="features__img"><img src="https://images.unsplash.com/photo-1587734195503-904fca47e0e9?w=600&q=80" alt="スペシャルティコーヒー豆"></div>
+        <div class="features__body">
+          <span class="features__num">02</span>
+          <span class="features__name">スペシャルティコーヒー豆</span>
+          <p class="features__desc">世界のコーヒー全体の約5%しか流通しないスペシャルティコーヒー。その中でもCOCOCOはSCA国際基準85点以上の豆のみを使用。サンプルを取り寄せて納得したものだけを仕入れています。</p>
+        </div>
       </div>
-    </div>
-    <div class="features__item">
-      <div class="features__img"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80" alt="テイクアウト"></div>
-      <div class="features__body">
-        <span class="features__num">03</span>
-        <span class="features__title">テイクアウト</span>
-        <span class="features__desc">ドリンクはすべてお持ち帰りOK。散歩のおともに。</span>
+      <div class="features__item">
+        <div class="features__img"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80" alt="水素水で淹れたコーヒー"></div>
+        <div class="features__body">
+          <span class="features__num">03</span>
+          <span class="features__name">水素水で淹れる一杯</span>
+          <p class="features__desc">COCOCOのドリンクは、すべて水素水で抽出。まろやかな口あたりと、すっきりした後味をお楽しみください。</p>
+        </div>
       </div>
-    </div>
-    <div class="features__item">
-      <div class="features__img"><img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=600&q=80" alt="玉名"></div>
-      <div class="features__body">
-        <span class="features__num">04</span>
-        <span class="features__title">玉名駅から徒歩◯分</span>
-        <span class="features__desc">小さな看板が目印。Instagramで営業案内を更新中。</span>
+      <div class="features__item">
+        <div class="features__img"><img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?w=600&q=80" alt="コーヒースタンド"></div>
+        <div class="features__body">
+          <span class="features__num">04</span>
+          <span class="features__name">ふらっと寄れるコーヒースタンド</span>
+          <p class="features__desc">車通りの多い旧208号線沿いに、ちいさな看板が目印。テイクアウト専門のスタンドスタイル。キッチンカーやPOPUPの出店日もあります。</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== ABOUT ===== -->
-<section class="section" id="about">
-  <div class="section__inner">
-    <div class="section__head">
-      <span class="section__num">01.</span>
-      <h2 class="section__title">はじめての方へ</h2>
-      <span class="section__en">about us</span>
-    </div>
-    <div class="about__body fade-in">
-      <div class="about__img">
-        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=900&q=80" alt="COCOCO珈琲 店内">
-        <span class="cap">店主 / 店内</span>
-      </div>
-      <div class="about__copy">
-        <h3>"カフェじゃなく、<br>コーヒースタンドです。"</h3>
-        <p>玉名にひらいた、ちいさなコーヒースタンドCOCOCO。淹れたての一杯をお渡しするのはもちろん、ご家庭でゆっくり楽しんでいただく豆も並んでいます。</p>
-        <p>長く座って過ごす場所ではなく、暮らしの中にすっと差し込まれるような場所でありたい。だから、メニューも豆も、ちょっとずつ。少しずつ焙煎して、いちばん香りが立ったところでお渡しできるように。</p>
-        <span class="label">— Owner / Roaster</span>
-      </div>
-    </div>
-  </div>
-</section>
+<!-- ===== IMAGE BREAK ===== -->
+<div class="img-break">
+  <img src="images/IMG_8423.jpg" alt="コーヒー豆の陳列">
+</div>
 
 <!-- ===== DRINK ===== -->
-<section class="section section--red" id="drink">
-  <div class="section__inner">
-    <div class="section__head">
-      <span class="section__num">02.</span>
-      <h2 class="section__title">本日のドリンク</h2>
-      <span class="section__en">drink menu</span>
-    </div>
-    <div class="drinks__grid fade-in">
-      <div class="drink-card">
-        <div class="drink-card__img"><img src="https://images.unsplash.com/photo-1518057111178-44a106bad636?w=600&q=80" alt="本日のドリップ"></div>
-        <div class="drink-card__name"><span>本日のドリップ</span><span class="drink-card__price">¥480</span></div>
-        <div class="drink-card__desc">日替わりの一杯。今日の香りはInstagramで。</div>
+<section class="sec" id="drink" style="background:#fff">
+  <div class="sec__inner">
+    <span class="sec__label">Our Regulars</span>
+    <h2 class="sec__title">いつもの一杯</h2>
+    <p class="sec__lead">すべてのドリンクは水素水でお作りしています。季節の限定メニューもございます。</p>
+    <div class="sec__divider"></div>
+    <div class="drink__grid fade-in">
+      <div>
+        <div class="drink-card__img"><img src="https://images.unsplash.com/photo-1518057111178-44a106bad636?w=600&q=80" alt="ドリップコーヒー"></div>
+        <div class="drink-card__info"><span class="drink-card__name">ドリップコーヒー</span><span class="drink-card__price">¥500〜</span></div>
+        <div class="drink-card__desc">浅煎り・中煎り・深煎り・ブレンドからお選びいただけます。ホット / アイス、M / L。</div>
       </div>
-      <div class="drink-card">
-        <div class="drink-card__img"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80" alt="カフェラテ"></div>
-        <div class="drink-card__name"><span>カフェラテ</span><span class="drink-card__price">¥520</span></div>
-        <div class="drink-card__desc">深煎り豆のミルクとあわせる、まろやかな定番。</div>
+      <div>
+        <div class="drink-card__img"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80" alt="カフェ・ラテ"></div>
+        <div class="drink-card__info"><span class="drink-card__name">カフェ・ラテ</span><span class="drink-card__price">¥550</span></div>
+        <div class="drink-card__desc">エスプレッソにミルクをあわせた、まろやかな定番。ホット / アイス。</div>
       </div>
-      <div class="drink-card">
-        <div class="drink-card__img"><img src="https://images.unsplash.com/photo-1517256064527-09c73fc73e38?w=600&q=80" alt="水出しアイス"></div>
-        <div class="drink-card__name"><span>水出しアイス</span><span class="drink-card__price">¥500</span></div>
-        <div class="drink-card__desc">じっくり抽出。すっきり、後味やわらか。</div>
+      <div>
+        <div class="drink-card__img"><img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&q=80" alt="キャラメル・ラテ"></div>
+        <div class="drink-card__info"><span class="drink-card__name">キャラメル・ラテ</span><span class="drink-card__price">¥570</span></div>
+        <div class="drink-card__desc">甘くて香ばしいキャラメルの風味。ほっとひと息つきたいときに。</div>
       </div>
-      <div class="drink-card">
-        <div class="drink-card__img"><img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&q=80" alt="季節のラテ"></div>
-        <div class="drink-card__name"><span>季節のラテ</span><span class="drink-card__price">¥580</span></div>
-        <div class="drink-card__desc">きなこ・ほうじ茶など、和の素材で。</div>
+      <div>
+        <div class="drink-card__img"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=600&q=80" alt="チョコレート・ラテ"></div>
+        <div class="drink-card__info"><span class="drink-card__name">チョコレート・ラテ</span><span class="drink-card__price">¥570</span></div>
+        <div class="drink-card__desc">深いチョコの甘さとエスプレッソ。ちょっとごほうびの一杯に。</div>
       </div>
-      <div class="drink-card">
-        <div class="drink-card__img"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=600&q=80" alt="カフェモカ"></div>
-        <div class="drink-card__name"><span>カフェモカ</span><span class="drink-card__price">¥560</span></div>
-        <div class="drink-card__desc">深い甘さ。ちょっとごほうびに。</div>
+      <div>
+        <div class="drink-card__img"><img src="https://images.unsplash.com/photo-1517256064527-09c73fc73e38?w=600&q=80" alt="バニラ・ラテ"></div>
+        <div class="drink-card__info"><span class="drink-card__name">バニラ・ラテ</span><span class="drink-card__price">¥570</span></div>
+        <div class="drink-card__desc">やさしいバニラの香り。お子さまにも人気のやわらかな味わい。</div>
       </div>
-      <div class="drink-card">
-        <div class="drink-card__img"><img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=600&q=80" alt="ノンカフェイン"></div>
-        <div class="drink-card__name"><span>ノンカフェイン</span><span class="drink-card__price">¥460</span></div>
-        <div class="drink-card__desc">ハーブやチャイも。お子さま、夜のおともにも。</div>
+      <div>
+        <div class="drink-card__img"><img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=600&q=80" alt="コーヒーフロート"></div>
+        <div class="drink-card__info"><span class="drink-card__name">コーヒーフロート</span><span class="drink-card__price">¥550〜</span></div>
+        <div class="drink-card__desc">アイスコーヒーにソフトクリームを浮かべて。暑い日のとっておき。</div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ===== BEANS ===== -->
-<section class="section" id="beans">
-  <div class="section__inner">
-    <div class="section__head">
-      <span class="section__num">03.</span>
-      <h2 class="section__title">本日の豆</h2>
-      <span class="section__en">coffee beans</span>
-    </div>
+<section class="sec" id="beans" style="background:var(--paper-2)">
+  <div class="sec__inner">
+    <span class="sec__label">From Bean to Cup</span>
+    <h2 class="sec__title">一粒の、物語</h2>
+    <div class="sec__divider"></div>
     <div class="fade-in">
-      <div class="beans__lead">
-        <div>
-          <h3>焙煎したては、<br>いちばん香る。</h3>
-          <p>大きなロースターで一気に焼くのではなく、ちいさな釜で、その時々に必要なぶんを。だから店頭に並ぶのはいつでも、焙煎してまだ何日も経たない豆ばかり。</p>
+      <div class="beans__story">
+        <div class="beans__story-img">
+          <img src="images/IMG_8423.jpg" alt="COCOCOのコーヒー豆">
         </div>
-        <div>
-          <p>はじめての方には浅煎り〜中煎りの飲みやすいものを。深いコクをお探しの方には、しっかり焼きこんだ深煎りを。お好みを伺いながら、その日のご気分でお選びします。</p>
-          <div style="margin-top:18px"><span class="stamp">200g / 100g</span> <span style="font-size:11px;letter-spacing:1.5px;color:var(--mute)">  量り売りOK</span></div>
+        <div class="beans__story-text">
+          <h3>選ばれた5%の豆だけを、<br>少量ずつ、丁寧に。</h3>
+          <p>COCOCOが扱うのは、すべてスペシャルティグレードのコーヒー豆。世界中で生産されるコーヒーのうち、わずか5%しか流通しない特別な豆です。さらにCOCOCOでは、SCA国際基準で85点以上の豆のみを厳選して使用しています。</p>
+          <p>産地から届いたサンプルを取り寄せ、自分の舌で納得できたものだけを仕入れます。エチオピア、グアテマラ、ブラジル、インドネシア — それぞれの土地が育てた個性を、焙煎で引き出すのがCOCOCOの仕事です。</p>
+          <p>浅煎りから深煎りまで、常時10種類ほどをご用意しています。はじめての方には飲みやすい浅煎り〜中煎りを、深いコクをお探しの方にはしっかり焼きこんだ深煎りを。カウンターでお好みをお聞かせください。</p>
+          <span class="sig">— 100g / 200g から量り売りOK</span>
         </div>
       </div>
-      <div class="beans__list">
-        <div class="bean-card">
-          <div class="bean-card__img"><img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=900&q=80" alt="Ethiopia Yirgacheffe"></div>
-          <div class="bean-card__body">
-            <div class="bean-card__row">
-              <div><span class="bean-card__origin">— ethiopia</span><div class="bean-card__name">イルガチェフェ</div></div>
-              <span class="bean-card__price">¥1,400</span>
-            </div>
-            <div class="bean-card__tags"><span class="red">浅煎り</span><span>柑橘 / 花</span><span>はじめての方に</span></div>
-            <p class="bean-card__desc">紅茶のように軽やかで、ふわっと花のような香り。ブラックでも飲みやすく、コーヒーがはじめての方にもおすすめできる一杯。</p>
+      <div class="beans__steps">
+        <div class="beans__step">
+          <div class="beans__step-img"><img src="https://images.unsplash.com/photo-1599639957043-f3aa5c986398?w=600&q=80" alt="生豆のハンドピック"></div>
+          <div class="beans__step-body">
+            <span class="beans__step-num">01</span>
+            <span class="beans__step-title">生豆のハンドピック</span>
+            <p class="beans__step-desc">届いた生豆を一粒ずつ目視でチェック。カビや虫食い、欠けた豆を手作業で取り除きます。大量仕入れの店ではできない、少量ならではの工程です。</p>
           </div>
         </div>
-        <div class="bean-card">
-          <div class="bean-card__img"><img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=900&q=80" alt="Guatemala Antigua"></div>
-          <div class="bean-card__body">
-            <div class="bean-card__row">
-              <div><span class="bean-card__origin">— guatemala</span><div class="bean-card__name">アンティグア</div></div>
-              <span class="bean-card__price">¥1,300</span>
-            </div>
-            <div class="bean-card__tags"><span class="red">中煎り</span><span>チョコ / ナッツ</span><span>毎日のお供に</span></div>
-            <p class="bean-card__desc">ビターチョコとローストナッツのような、バランスの良い味わい。朝の一杯から食後のコーヒーまで、毎日飲み飽きない定番。</p>
+        <div class="beans__step">
+          <div class="beans__step-img"><img src="https://images.unsplash.com/photo-1518176258769-f227c798150e?w=600&q=80" alt="少量焙煎"></div>
+          <div class="beans__step-body">
+            <span class="beans__step-num">02</span>
+            <span class="beans__step-title">少量焙煎</span>
+            <p class="beans__step-desc">ちいさな焙煎機で、必要なぶんだけ焼きます。豆の表情を見ながら、わずかに足したり引いたり。その豆がいちばん輝く焼き加減を探します。</p>
           </div>
         </div>
-        <div class="bean-card">
-          <div class="bean-card__img"><img src="https://images.unsplash.com/photo-1494314671902-399b18174975?w=900&q=80" alt="Indonesia Mandheling"></div>
-          <div class="bean-card__body">
-            <div class="bean-card__row">
-              <div><span class="bean-card__origin">— indonesia</span><div class="bean-card__name">マンデリン</div></div>
-              <span class="bean-card__price">¥1,500</span>
-            </div>
-            <div class="bean-card__tags"><span class="red">深煎り</span><span>苦味しっかり</span><span>40代に人気</span></div>
-            <p class="bean-card__desc">どっしりとしたコクと、後味に残る深い苦味。ブラックでじっくり、あるいはミルクと合わせて。落ち着きたい時間に。</p>
-          </div>
-        </div>
-        <div class="bean-card">
-          <div class="bean-card__img"><img src="https://images.unsplash.com/photo-1442550528053-c431ecb55509?w=900&q=80" alt="COCOCO House Blend"></div>
-          <div class="bean-card__body">
-            <div class="bean-card__row">
-              <div><span class="bean-card__origin">— house blend</span><div class="bean-card__name">COCOCO ブレンド</div></div>
-              <span class="bean-card__price">¥1,200</span>
-            </div>
-            <div class="bean-card__tags"><span class="red">中深煎り</span><span>ミルクと◎</span><span>うちの定番</span></div>
-            <p class="bean-card__desc">COCOCOの顔となるオリジナルブレンド。やさしい甘さとほんのりとした苦味のバランス。カフェオレやラテにも相性◎。</p>
+        <div class="beans__step">
+          <div class="beans__step-img"><img src="https://images.unsplash.com/photo-1504630083234-14187a9df0f5?w=600&q=80" alt="焙煎後のチェック"></div>
+          <div class="beans__step-body">
+            <span class="beans__step-num">03</span>
+            <span class="beans__step-title">焙煎後のチェック</span>
+            <p class="beans__step-desc">焼いた後も、色がつかない未成熟豆を手作業で除去。未成熟豆が混ざると酸味が出て味がぶれます。一杯一杯の味を安定させるため、この手間を惜しみません。</p>
           </div>
         </div>
       </div>
+
+      <div class="beans__lineup">
+        <div class="beans__lineup-head">
+          <h3>今日のあなたに、どの一杯を。</h3>
+          <p>常時10種類ほどの中から、いくつかをご紹介します。浅煎りの軽やかさから、深煎りのコクまで。</p>
+        </div>
+        <div class="beans__lineup-grid">
+          <div class="bean-card">
+            <div class="bean-card__roast"><i style="left:18%"></i></div>
+            <div class="bean-card__head"><span class="bean-card__name">エチオピア</span><span class="bean-card__roast-label">LIGHT / 浅煎り</span></div>
+            <p class="bean-card__note">華やかな花の香りと、紅茶のような軽やかな後味。すっきり飲みたい朝に。</p>
+          </div>
+          <div class="bean-card">
+            <div class="bean-card__roast"><i style="left:45%"></i></div>
+            <div class="bean-card__head"><span class="bean-card__name">グアテマラ</span><span class="bean-card__roast-label">MEDIUM / 中煎り</span></div>
+            <p class="bean-card__note">やさしい甘さに、ナッツとカカオのバランス。毎日飲んでも飽きない一杯。</p>
+          </div>
+          <div class="bean-card">
+            <div class="bean-card__roast"><i style="left:68%"></i></div>
+            <div class="bean-card__head"><span class="bean-card__name">ブラジル</span><span class="bean-card__roast-label">MEDIUM DARK / 中深煎り</span></div>
+            <p class="bean-card__note">香ばしく親しみやすい味わい。ミルクとも好相性で、カフェオレにも。</p>
+          </div>
+          <div class="bean-card">
+            <div class="bean-card__roast"><i style="left:90%"></i></div>
+            <div class="bean-card__head"><span class="bean-card__name">インドネシア</span><span class="bean-card__roast-label">DARK / 深煎り</span></div>
+            <p class="bean-card__note">重厚なコクと、スパイシーで長い余韻。しっかりした苦みがお好きな方に。</p>
+          </div>
+        </div>
+        <p class="beans__lineup-help">迷ったら、まずは <b>グアテマラ(中煎り)</b> を。はじめての方にも飲みやすい、COCOCOらしいやさしい一杯です。</p>
+      </div>
+
       <a class="cta-shop" href="https://cocococoffee.base.shop/" target="_blank" rel="noopener">
-        <div><h4>オンラインでも豆をご購入いただけます</h4><p>cocococoffee.base.shop  ／  全国発送対応・少量からどうぞ</p></div>
-        <div class="r">visit online shop ↗</div>
+        <div class="cta-shop__text"><h4>おうちでも、COCOCOの一杯を。</h4><p>ご注文を受けてから焙煎して、全国へお届け。100gの少量から、贈り物にも。</p></div>
+        <span class="cta-shop__arrow">VISIT SHOP →</span>
       </a>
     </div>
   </div>
 </section>
 
 <!-- ===== INSTAGRAM ===== -->
-<section class="section" id="instagram" style="background:var(--paper-2)">
-  <div class="section__inner">
-    <div class="section__head">
-      <span class="section__num">04.</span>
-      <h2 class="section__title">Instagram</h2>
-      <span class="section__en">@cococo.coffee0901</span>
-    </div>
+<section class="sec insta" id="instagram" style="background:#fff">
+  <div class="sec__inner">
+    <span class="sec__label">Instagram</span>
+    <h2 class="sec__title">@cococo.coffee0901</h2>
+    <div class="sec__divider"></div>
     <div class="insta__body fade-in">
       <div class="insta__text">
-        <p>営業日・本日の豆・新作ドリンクは Instagram で。<br>"今日のCOCOCO"を、のぞいてみてください。</p>
-        <a href="https://www.instagram.com/cococo.coffee0901/" target="_blank" rel="noopener" class="pill-link">View on Instagram  →</a>
+        <p>営業日・本日の豆・新作ドリンクは Instagram で更新しています。"今日のCOCOCO"を、のぞいてみてください。</p>
+        <a href="https://www.instagram.com/cococo.coffee0901/" target="_blank" rel="noopener" class="insta__link">VIEW INSTAGRAM</a>
       </div>
       <div class="insta__grid">
-        <div class="img"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80" alt=""></div>
-        <div class="img"><img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=400&q=80" alt=""></div>
-        <div class="img"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&q=80" alt=""></div>
-        <div class="img"><img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=400&q=80" alt=""></div>
-        <div class="img"><img src="https://images.unsplash.com/photo-1518057111178-44a106bad636?w=400&q=80" alt=""></div>
-        <div class="img"><img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=400&q=80" alt=""></div>
-        <div class="img"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=400&q=80" alt=""></div>
-        <div class="img"><img src="https://images.unsplash.com/photo-1494314671902-399b18174975?w=400&q=80" alt=""></div>
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80" alt="">
+        <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=400&q=80" alt="">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&q=80" alt="">
+        <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=400&q=80" alt="">
+        <img src="https://images.unsplash.com/photo-1518057111178-44a106bad636?w=400&q=80" alt="">
+        <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=400&q=80" alt="">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=400&q=80" alt="">
+        <img src="https://images.unsplash.com/photo-1494314671902-399b18174975?w=400&q=80" alt="">
       </div>
     </div>
   </div>
 </section>
 
 <!-- ===== INFO ===== -->
-<section class="section" id="info">
-  <div class="section__inner">
-    <div class="section__head">
-      <span class="section__num">05.</span>
-      <h2 class="section__title">店舗情報</h2>
-      <span class="section__en">shop info</span>
-    </div>
+<section class="sec" id="info">
+  <div class="sec__inner">
+    <span class="sec__label">Shop Info</span>
+    <h2 class="sec__title">店舗情報</h2>
+    <div class="sec__divider"></div>
     <div class="info__body fade-in">
       <div class="info__map">
-        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=900&q=80" alt="地図エリア">
-        <span class="pin">COCOCO ☕</span>
+        <img src="images/map.jpg" alt="COCOCO珈琲 地図">
       </div>
-      <dl class="info__dl">
-        <dt>shop</dt><dd>COCOCO 珈琲</dd>
-        <dt>address</dt><dd>熊本県玉名市 ◯◯◯◯</dd>
-        <dt>hours</dt><dd>10:00 — 17:00<br>(Lo. 16:30)</dd>
-        <dt>closed</dt><dd>火曜・水曜<br>※臨時休業はInstagramにて</dd>
-        <dt>tel</dt><dd>0968 — XX — XXXX</dd>
-        <dt>park</dt><dd>近隣に駐車スペース有</dd>
-      </dl>
+      <div class="info__detail">
+        <dl class="info__dl">
+          <dt>SHOP</dt><dd>COCOCO 珈琲</dd>
+          <dt>ADDRESS</dt><dd>〒865-0064 熊本県玉名市中1342−9</dd>
+          <dt>HOURS</dt><dd>火水金土　9:30 — 17:00（Lo. 16:30）<br>木　12:00 — 18:00</dd>
+          <dt>CLOSED</dt><dd>日曜・月曜<br>※臨時休業はInstagramにて</dd>
+          <dt>TEL</dt><dd>0968-80-0532</dd>
+          <dt>PARKING</dt><dd>店舗前に4台（旧208号線側にバック駐車）<br>※満車時はお声がけください</dd>
+        </dl>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ===== OWNER ===== -->
-<section class="owner">
-  <div class="owner__body fade-in">
-    <div class="owner__img">
-      <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=900&h=900&fit=crop&crop=face" alt="オーナー">
-    </div>
-    <div class="owner__copy">
-      <span class="owner__role">— owner / roaster</span>
-      <h3>「今日の一杯を、<br>今日のあなたに」</h3>
-      <p>はじめまして、COCOCO珈琲の店主です。生まれ育った玉名で、ほんのまわりの方と一杯を分かち合える場所がつくりたくて、このちいさなコーヒースタンドをはじめました。</p>
-      <p>焙煎は少量ずつ、その日必要なぶんだけ。豆の表情を見ながら、わずかにだけ足したり、引いたり。ちょっとずつ調整して、その豆が一番輝く点を探すのが、とても楽しい仕事です。</p>
-      <p>今日はどんな一杯が飲みたい気分か、カウンター越しにぶらっと語ってください。一緒にぴったりの一杯を探しましょう。</p>
-      <span class="owner__sig">cococo coffee</span>
-      <div class="owner__meta"><span>Tamana, Kumamoto</span><span>since 2024</span><span>@cococo.coffee0901</span></div>
+<section class="sec owner">
+  <div class="sec__inner">
+    <div class="owner__body fade-in">
+      <div class="owner__img">
+        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=900&h=1200&fit=crop&crop=face" alt="オーナー">
+      </div>
+      <div class="owner__text">
+        <span class="owner__role">HUSBAND &amp; WIFE</span>
+        <h3>「人生は一度きり。<br>ふたりで好きなことを」</h3>
+        <p>COCOCOは、夫婦ふたりで営むコーヒースタンドです。珈琲豆の仕入れから焙煎まで、こだわりを注ぐのは夫。カウンターでお客さまに一杯をお渡しするのは妻。それぞれの得意なことを持ち寄って、このちいさなお店をはじめました。</p>
+        <p>きっかけは、妻が体調を大きく崩したこと。当たり前だった日常が当たり前ではないと気づいた時、「人生は一度きり。やりたいことをやろう」とふたりで決めました。その時期に出会い、回復を支えてくれたのが水素水。その感謝の気持ちから、COCOCOのドリンクすべてに水素水を使っています。</p>
+        <p>使う豆はSCA85点以上のスペシャルティグレードだけ。1杯ずつ丁寧に淹れるので少しお時間をいただきますが、その一杯に、ふたりの想いを込めています。</p>
+        <p class="owner__invite">お店に来られない遠くの方にも、同じ一杯を届けたい — そんな想いで、オンラインショップもはじめました。焙煎したての豆を、おうちでも。</p>
+        <a class="owner__shop" href="https://cocococoffee.base.shop/" target="_blank" rel="noopener">おうちでCOCOCOを &rarr;</a>
+        <span class="owner__sig">cococo coffee</span>
+        <div class="owner__meta"><span>夫婦ふたりのコーヒースタンド</span><span>Tamana, Kumamoto</span><span>Since 2024</span></div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ===== FOOTER ===== -->
-<footer class="footer">
+<footer>
   <div class="footer__photos">
-    <div class="img"><img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=700&q=80" alt="店舗"></div>
-    <div class="img"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=700&h=400&fit=crop&crop=face" alt="オーナー"></div>
-    <div class="img"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=700&q=80" alt="店内"></div>
+    <img src="images/IMG_8428.jpg" alt="店内棚">
+    <img src="images/IMG_8427.jpg" alt="カウンター">
+    <img src="images/IMG_8424.jpg" alt="コーヒー豆">
+    <img src="images/IMG_8429.jpg" alt="店内">
   </div>
   <div class="footer__bar">
-    <span class="footer__logo">COCOCO</span>
+    <span class="footer__logo">COCOCO COFFEE</span>
+    <a class="footer__shop" href="https://cocococoffee.base.shop/" target="_blank" rel="noopener">ONLINE SHOP &rarr; 豆を買う</a>
     <small class="footer__copy">© COCOCO 珈琲 · Tamana, Kumamoto</small>
   </div>
 </footer>
 
 <script>
-  // Nav scroll
+  // Nav scroll — transparent on top, solid on scroll
   const nav=document.getElementById('nav');
-  window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40));
+  function updateNav(){
+    if(window.scrollY>60){nav.classList.remove('nav--top');nav.classList.add('nav--scroll')}
+    else{nav.classList.add('nav--top');nav.classList.remove('nav--scroll')}
+  }
+  updateNav();
+  window.addEventListener('scroll',updateNav);
 
   // Mobile menu
   const hamburger=document.getElementById('hamburger');
@@ -632,7 +697,7 @@
   // Fade in
   const obs=new IntersectionObserver(entries=>{
     entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
-  },{threshold:.15});
+  },{threshold:.12});
   document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
 </script>
 
